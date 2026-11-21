@@ -168,6 +168,7 @@ header h1{font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:-.01em
 @media (max-width:480px){.cirow,.lenspick{grid-template-columns:minmax(0,1fr)}}
 .uniov{position:fixed;inset:0;z-index:40;background:#04050D}
 .uniov iframe{width:100%;height:100%;border:0;display:block}
+.uniback{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:35;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:#141A3A;color:#EEF1FF;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .uniov .ux{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,13,32,.7);color:#EEF1FF;font:inherit;font-size:14px;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(30,20,14,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .mbox{background:var(--surface);border-radius:16px;padding:24px;width:min(400px,100%);display:flex;flex-direction:column;gap:12px}
@@ -232,7 +233,8 @@ header h1{font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:-.01em
           <button type="button" class="btn" id="recallBtn">모두 내 화면으로</button>
           <button type="button" class="btn ghost toggle" id="lockBtn" aria-pressed="false">참가자 넘김 잠그기</button>
           <button type="button" class="btn ghost toggle" id="pauseBtn" aria-pressed="false">채팅 일시정지</button>
-          <a class="btn ghost" href="universe/" target="_blank" rel="noopener">🌌 혼자가 아닌 별들 열기</a>
+          <button type="button" class="btn" id="uniBtn">🌌 혼자가 아닌 별들 · 모두의 화면에 띄우기</button>
+          <a class="btn ghost" href="universe/" target="_blank" rel="noopener">나만 미리 보기</a>
         </div>
       </section>
 
@@ -240,14 +242,14 @@ header h1{font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:-.01em
         <div class="ptitle"><h2>실시간 채팅</h2><span>생각과 경험을 자유롭게 나눠 주세요</span></div>
         <div class="msgs" id="msgs" aria-live="polite"><div class="empty">채팅을 불러오는 중입니다.</div></div>
         <div id="paused" class="paused" hidden>지금은 발표자가 채팅을 잠시 멈췄습니다.</div>
-        <form class="compose" id="joinForm">
+        <form class="compose" id="joinForm" hidden>
           <label for="nameIn" class="sr">성함</label>
           <div class="row">
             <input id="nameIn" maxlength="20" autocomplete="name" placeholder="성함을 입력하세요">
             <button type="submit" class="btn">채팅 참여</button>
           </div>
         </form>
-        <form class="compose" id="sendForm" hidden>
+        <form class="compose" id="sendForm">
           <span class="note" id="meNote"></span>
           <label for="msgIn" class="sr">메시지</label>
           <div class="row">
@@ -297,6 +299,8 @@ header h1{font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:-.01em
   <iframe id="uniFrame" title="혼자가 아닌 별들" allow="fullscreen"></iframe>
   <button type="button" class="ux" id="uniClose">닫고 연수 사이트로 ✕</button>
 </div>
+<button type="button" class="uniback" id="uniBack" hidden>🌌 함께 보는 우주로 돌아가기</button>
+<audio id="uniBgm" src="universe/bgm.mp3" preload="none" loop></audio>
 
 <div class="modal" id="starModal" hidden>
   <form class="mbox cibox" id="starForm">
@@ -493,6 +497,7 @@ $('zFit').onclick = toggleFit;
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !$('zoom').hidden) $('zoom').hidden = true; });
 document.addEventListener('keydown', e => {
   const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  if (!$('uniOv').hidden) return;
   if (e.key === 'Escape' && !$('zoom').hidden) { closeZoom(); return; }
   if (e.key === 'F5' && S.presenter) { e.preventDefault(); if ($('zoom').hidden) openShow(); return; }
   if (e.key === 'Enter' && !$('zoom').hidden) { e.preventDefault(); go(S.view + 1); return; }
@@ -548,11 +553,13 @@ function renderChat() {
   }));
   if (atBottom || renderChat.first !== false) { box.scrollTop = box.scrollHeight; renderChat.first = false; }
 }
+/* 채팅 이름 = '내 별 띄우기'에서 적은 이름(닉네임을 따로 묻지 않음) */
+function chatName() { if (S.presenter) return '강사'; const m = window.Universe ? Universe.me() : {}; return (m && m.name) || S.name || ''; }
 function renderCompose() {
-  const joined = !!S.name || S.presenter;
-  $('joinForm').hidden = joined;
-  $('sendForm').hidden = !joined;
-  $('meNote').textContent = S.presenter ? '강사로 참여 중' : `${S.name} 님으로 참여 중`;
+  $('joinForm').hidden = true;
+  $('sendForm').hidden = false;
+  const n = chatName();
+  $('meNote').textContent = S.presenter ? '강사로 참여 중' : n ? `${n} 님으로 참여 중` : '⭐ 내 별을 띄우면 그 이름으로 채팅이 올라가요';
   const paused = S.live.chatPaused && !S.presenter;
   $('paused').hidden = !paused;
   $('msgIn').disabled = paused;
@@ -568,13 +575,16 @@ $('sendForm').onsubmit = async e => {
   e.preventDefault();
   const t = $('msgIn').value.trim().slice(0, 300);
   if (!t) return;
+  const who = chatName();
+  if (!who) { openStar(); return; }   // 이름이 없으면 별 띄우기에서 이름을 받고, 쓰던 글은 그대로 둠
+  if (!S.presenter && who !== S.name) { S.name = who; lsSet('live-name', who); }
   if (Date.now() - lastSend < 2000) { banner('메시지는 2초에 한 번씩 보낼 수 있습니다.'); setTimeout(() => banner(''), 2000); return; }
   lastSend = Date.now();
   $('msgIn').value = '';
   try {
-    const id = await store.send(S.presenter ? '강사' : S.name, t, S.presenter);
+    const id = await store.send(who, t, S.presenter);
     S.mineIds.add(id); lsSet('live-mine', JSON.stringify([...S.mineIds].slice(-200)));
-    if (!S.presenter) { S.pending.push({ id, name: S.name, text: t, host: false, at: Date.now() }); setTimeout(() => { S.pending = S.pending.filter(p => p.id !== id); renderChat(); }, 60000); }
+    if (!S.presenter) { S.pending.push({ id, name: who, text: t, host: false, at: Date.now() }); setTimeout(() => { S.pending = S.pending.filter(p => p.id !== id); renderChat(); }, 60000); }
     renderChat();
   } catch (err) { $('msgIn').value = t; banner(S.live.chatPaused ? '지금은 채팅이 멈춰 있습니다.' : '메시지를 보내지 못했습니다. 다시 눌러 주세요.'); }
 };
@@ -642,6 +652,7 @@ $('starForm').onsubmit = e => {
   if (!name) { $('ciErr').textContent = '성함을 입력해 주세요.'; $('ciName').focus(); return; }
   if (!lens) { $('ciErr').textContent = '렌즈를 하나 골라 주세요.'; return; }
   Universe.checkIn({ name, group: $('ciGroup').value, lens });
+  S.name = name; lsSet('live-name', name); renderCompose();
   renderStarBtn();
   const l = Universe.lensOf(lens);
   const done = document.createElement('div'); done.className = 'cidone'; done.textContent = `✨ ${name} 선생님의 ${l.e} 별이 우주에 떴어요!`;
@@ -649,23 +660,60 @@ $('starForm').onsubmit = e => {
   setTimeout(() => { $('starModal').hidden = true; done.remove(); keep.forEach(x => x.hidden = false); $('ciErr').hidden = false; }, 1800);
 };
 
-/* ---------- 발표자가 '모두의 화면에 띄우기'를 누르면 우주를 덮어 띄움 ---------- */
-let uniSeen = null;
+/* ---------- 혼자가 아닌 별들: 발표자가 띄우면 모든 연수생 화면에 같은 우주가 뜸 ---------- */
+let uniSeen = null, uniLive = null;
+function openUniFrame(show) {
+  $('uniFrame').src = 'universe/?snap=1&v=' + show;
+  $('uniOv').hidden = false; $('uniBack').hidden = true; $('starModal').hidden = true;
+}
 function handleUni(st) {
   if (S.presenter) return;
-  if (st.uniOpen && st.uniShow && st.uniShow !== uniSeen) {
-    uniSeen = st.uniShow;
-    $('uniFrame').src = 'universe/?snap=1&v=' + st.uniShow;
-    $('uniOv').hidden = false; $('starModal').hidden = true;
-  } else if (!st.uniOpen && !$('uniOv').hidden) { $('uniOv').hidden = true; $('uniFrame').src = 'about:blank'; }
+  uniLive = st.uniOpen && st.uniShow ? st.uniShow : null;
+  if (uniLive && uniLive !== uniSeen) {
+    let inPlace = false;
+    if (uniSeen && !$('uniOv').hidden) { try { const w = $('uniFrame').contentWindow; if (w && typeof w.uniResync === 'function') { w.uniResync(uniLive); inPlace = true; } } catch (e) {} }
+    uniSeen = uniLive;
+    if (!inPlace) openUniFrame(uniLive);
+  }
+  else if (!uniLive) { $('uniBack').hidden = true; if (!$('uniOv').hidden) { $('uniOv').hidden = true; $('uniFrame').src = 'about:blank'; } }
 }
-$('uniClose').onclick = () => { $('uniOv').hidden = true; $('uniFrame').src = 'about:blank'; };
+$('uniBack').onclick = () => { if (uniLive) openUniFrame(uniLive); };
+
+/* 배경음악은 발표자가 버튼을 누르는 순간 이 페이지에서 시작합니다(브라우저가 막지 않음). 연수생 화면은 소리 없이 봅니다. */
+const uniBgm = $('uniBgm'); let uniFadeT = null;
+function uniVolume() { try { if (localStorage.getItem('uni-mute') === '1') return 0; const v = +(localStorage.getItem('uni-vol') ?? 70); return Math.min(100, Math.max(0, isNaN(v) ? 70 : v)) / 100; } catch (e) { return 0.7; } }
+function uniFade(to, ms, then) {
+  clearInterval(uniFadeT); const from = uniBgm.volume, n = Math.max(1, Math.round(ms / 100)); let k = 0;
+  uniFadeT = setInterval(() => { k++; uniBgm.volume = Math.max(0, Math.min(1, from + (to - from) * k / n)); if (k >= n) { clearInterval(uniFadeT); uniFadeT = null; if (then) then(); } }, 100);
+}
+$('uniBtn').onclick = () => {
+  if (!S.presenter) return;
+  uniBgm.preload = 'auto';
+  try { uniBgm.currentTime = 0; } catch (e) {}
+  uniBgm.volume = 0;
+  uniBgm.play().then(() => uniFade(uniVolume(), 2500)).catch(() => {});
+  $('uniFrame').src = 'universe/?present=1&t=' + Date.now();
+  $('uniClose').textContent = '닫기 · 모두의 화면에서도 닫힘 ✕';
+  $('uniOv').hidden = false;
+  const ov = $('uniOv'); if (ov.requestFullscreen && !document.fullscreenElement) ov.requestFullscreen().catch(() => {});
+};
+$('uniClose').onclick = () => {
+  const presenting = S.presenter && /present=1/.test($('uniFrame').src);
+  $('uniOv').hidden = true; $('uniFrame').src = 'about:blank';
+  if (document.fullscreenElement === $('uniOv')) document.exitFullscreen().catch(() => {});
+  if (presenting) {
+    store.setState({ uniOpen: false }).catch(() => banner('연수생 화면의 우주를 닫지 못했습니다. 버튼을 다시 눌렀다가 닫아 주세요.'));
+    uniFade(0, 1500, () => uniBgm.pause());
+  } else if (uniLive) $('uniBack').hidden = false;
+};
+addEventListener('pagehide', () => { try { uniBgm.pause(); } catch (e) {} });
 
 (async function start() {
   buildPlan();
   try { store = CFG ? await firebaseStore() : demoStore(); }
   catch (e) { store = demoStore(); banner('실시간 서버에 연결하지 못했습니다. 새로고침해 주세요.'); }
   if (store.mode === 'demo') banner('체험판입니다. 같은 브라우저의 다른 탭과만 동기화됩니다. 발표자 비밀번호는 demo 입니다.');
+  if (window.Universe) { const m = Universe.me(); if (m && m.name && m.name !== S.name) { S.name = m.name; lsSet('live-name', m.name); } }
   if (S.name) $('nameIn').value = S.name;
   if (window.Universe) { Universe.attach(); renderStarBtn(); setTimeout(autoStar, 400); }
   store.watchState(st => {

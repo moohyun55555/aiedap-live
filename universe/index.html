@@ -48,6 +48,10 @@ canvas{display:block}
 .mbox .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .mbox .danger{background:#B3261E;border-color:#B3261E;font-weight:700}
 .err{color:#FF8A80;font-size:13px;min-height:18px}
+body.present .feed{top:72px}
+.gate{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(4,5,13,.25)}
+.gate button{font:inherit;font-size:clamp(18px,2vw,30px);font-weight:700;padding:16px 34px;border-radius:999px;border:0;background:var(--accent);color:#2A1700;cursor:pointer;box-shadow:0 0 48px rgba(255,181,71,.5)}
+.gate p{margin:0;color:var(--muted);font-size:clamp(13px,1.1vw,17px)}
 @media (max-width:700px){.legend{display:none}.feed{display:none}.title{left:14px;top:14px}.ctrls{right:12px;bottom:12px}}
 </style>
 </head>
@@ -82,6 +86,7 @@ canvas{display:block}
 </div>
 <audio id="bgm" src="bgm.mp3" preload="auto" loop></audio>
 <div class="hud taphint" id="tapHint" hidden>🎵 화면을 한 번 누르면 배경음악이 시작돼요</div>
+<div class="gate" id="gate" hidden><button type="button" id="gateBtn">▶ 오늘의 여정 시작</button><p>음악과 함께 별들이 하나씩 이어집니다</p></div>
 
 <div class="modal" id="adminModal" hidden>
   <form class="mbox" id="adminForm">
@@ -115,6 +120,11 @@ const LENSES = [
 const NONE_COLOR = '#DDE3FF';
 const GROUPS = 17;
 const params = new URLSearchParams(location.search);
+const SNAP = params.has('snap');        // 연수생 화면: 발표자가 띄운 우주를 같이 봄(소리 없음)
+const PRESENT = params.has('present');  // 발표자 화면: 연수 사이트 안에서 띄움(음악은 연수 사이트가 재생)
+const LEAD = 2000;                       // 띄운 뒤 2초가 지나면 모든 화면에서 선이 이어지기 시작
+const PACE = 1 / 0.7;                    // 선이 이어지는 속도를 30% 늦춤(시간 약 1.43배)
+const OMEGA = 0.06;                      // 함께 볼 때 우주가 도는 속도(초당 라디안), 모든 화면이 같은 각도
 const CFG = window.FIREBASE_CONFIG || null;
 const DEMO = !CFG || params.has('demo');
 const $ = id => document.getElementById(id);
@@ -301,7 +311,7 @@ function stepComets(now) {
 }
 
 /* ---------- 데이터 반영 ---------- */
-let loaded = false, replaying = false;
+let loaded = false, replaying = false, held = true;   // held: 여정을 시작하기 전에는 선을 그리지 않음
 const pending = new Set();
 function apply(docs) {
   relayout(docs.map(([, d]) => d.group || 0));
@@ -316,7 +326,7 @@ function apply(docs) {
   for (const s of stars.values()) for (const k of (s.d.cards || [])) cardOwner.set(k, s.id);
   $('nStars').textContent = stars.size; $('empty').hidden = stars.size > 0;
   renderLegend();
-  if (replaying) return;
+  if (replaying || held) { linesDirty = true; loaded = true; return; }
   const want = wantedVisits(); const wantKeys = new Set(want.map(w => w.key));
   for (const k of [...shown.keys()]) if (!wantKeys.has(k)) shown.delete(k);
   let n = 0;
@@ -332,16 +342,43 @@ function renderLegend() {
   $('legend').replaceChildren(...LENSES.map(l => { const d = document.createElement('div'); const i = document.createElement('i'); i.style.background = l.c; i.style.color = l.c; const em = document.createElement('em'); em.textContent = cnt[l.k] || 0; d.append(i, `${l.e} ${l.t}`, em); return d; }));
 }
 
-/* 다시 보기: 모든 길을 지우고, 별마다 들른 순서대로 동시에 다시 그립니다 */
-function replay() {
-  if (replaying) return;
-  const want = wantedVisits(); if (!want.length) { feed('아직 그려진 길이 없어요'); return; }
-  replaying = true; $('replayBtn').disabled = true; shown.clear(); linesDirty = true;
+/* 여정: 선이 하나도 없는 상태에서, 별마다 들른 순서대로 길이 이어집니다.
+   offset(ms)만큼 이미 지난 것처럼 시작할 수 있어 늦게 들어온 화면도 같은 장면에 맞춰집니다.
+   흔들림 값도 길마다 고정이라 발표자와 연수생 화면에서 같은 순서·같은 시각에 이어집니다. */
+let replayEndT = null, journeyT = null, syncBase = null, rotOn = true;
+function clearComets() { for (const c of comets) { scene.remove(c.head); c.head.material.dispose(); } comets.length = 0; growObj.visible = false; }
+function replay(offset) {
+  offset = Math.max(0, offset || 0);
+  clearTimeout(replayEndT); clearComets(); pending.clear(); shown.clear(); linesDirty = true; $('gate').hidden = true;
+  const want = wantedVisits();
+  if (!want.length) { held = false; replaying = false; $('replayBtn').disabled = false; feed('아직 그려진 길이 없어요'); return; }
+  replaying = true; held = true; $('replayBtn').disabled = true;
   const maxStep = Math.max(...want.map(w => w.step)) + 1;
-  const total = Math.min(80000, Math.max(34000, maxStep * 3500)), dt = total / maxStep;
-  for (const w of want) launch(w, Math.max(4800, dt * 2.6), w.step * dt + Math.random() * dt * 0.8);
-  controls.autoRotateSpeed = 0.8;
-  setTimeout(() => { replaying = false; $('replayBtn').disabled = false; controls.autoRotateSpeed = 0.45; feed(`🌌 ${stars.size}개의 별이 ${shown.size}번 오가며 연결되었습니다`); }, total + Math.max(4800, dt * 2.6) + dt + 800);
+  const total = Math.min(80000, Math.max(34000, maxStep * 3500)) * PACE, dt = total / maxStep, dur = Math.max(4800 * PACE, dt * 2.6);
+  for (const w of want) {
+    const st = w.step * dt + hash(w.key)() * dt * 0.8;
+    if (offset >= st + dur) shown.set(w.key, w); else launch(w, dur, st - offset);
+  }
+  if (syncBase === null) controls.autoRotateSpeed = 0.8;
+  replayEndT = setTimeout(() => {
+    replaying = false; held = false; $('replayBtn').disabled = false; controls.autoRotateSpeed = 0.45;
+    feed(`🌌 ${stars.size}개의 별이 ${shown.size}번 오가며 연결되었습니다`);
+  }, Math.max(0, total + dur + dt + 800 - offset));
+}
+/* 모두 같은 시각(show + LEAD)에 여정을 시작합니다. 늦게 연 화면은 지난 만큼 건너뛰어 맞춥니다. */
+function syncJourney(show) {
+  const startAt = show + LEAD;
+  syncBase = startAt; controls.autoRotate = false;
+  clearTimeout(journeyT); clearTimeout(replayEndT); clearComets(); shown.clear(); held = true; replaying = false; linesDirty = true;
+  const wait = startAt - Date.now();
+  if (wait > 0) journeyT = setTimeout(() => replay(0), wait);
+  else replay(-wait);
+}
+function resetScene() {
+  clearTimeout(replayEndT); clearTimeout(journeyT); clearComets();
+  for (const s of stars.values()) { scene.remove(s.grp); if (s.label) { scene.remove(s.label); s.label.material.map.dispose(); } }
+  stars.clear(); cardOwner = new Map(); shown.clear(); pending.clear();
+  loaded = false; replaying = false; held = true; linesDirty = true; $('replayBtn').disabled = false;
 }
 
 /* ---------- 루프 ---------- */
@@ -359,6 +396,7 @@ function frame(now) {
     s.core.scale.set(1.5 * k, 1.5 * k, 1); s.halo.scale.set(5.2 * k, 5.2 * k, 1);
     if (s.label) { s.label.position.set(s.pos.x, s.pos.y + 2.6, s.pos.z); s.label.visible = showNames && grow >= 1; }
   }
+  if (syncBase !== null && rotOn) scene.rotation.y = -((Date.now() - syncBase) / 1000) * OMEGA;
   stepComets(now);
   if (linesDirty && now - lastBuild > 80) rebuildLines();
   controls.update();
@@ -367,18 +405,21 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 /* ---------- 버튼 ---------- */
-$('replayBtn').onclick = () => { startMusic(); replay(); };
+$('replayBtn').onclick = () => { startMusic(); if (PRESENT || sharing) replayTogether(); else replay(0); };
+$('gateBtn').onclick = () => { $('gate').hidden = true; startMusic(); replay(0); };
 
 /* ---------- 배경음악: 다시 보기와 함께 처음부터 시작하고, 끝난 뒤에도 계속 흐릅니다(반복 재생) ---------- */
-const bgm = $('bgm'); let fadeT = null;
+const parentBgm = (() => { if (!PRESENT) return null; try { return window.parent !== window ? window.parent.document.getElementById('uniBgm') : null; } catch (e) { return null; } })();
+if (parentBgm || SNAP) $('bgm').removeAttribute('src');
+const bgm = parentBgm || $('bgm'); let fadeT = null;
 const lsG = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let vol = Math.min(100, Math.max(0, +(lsG('uni-vol') ?? 70))), muted = lsG('uni-mute') === '1';
-function applyVol() {
+function applyVol(setVol = true) {
   $('volRange').value = vol; $('volOut').textContent = vol + '%';
   $('muteBtn').textContent = muted || vol === 0 ? '🔇' : vol < 40 ? '🔉' : '🔊';
   $('muteBtn').setAttribute('aria-pressed', muted); $('muteBtn').setAttribute('aria-label', muted ? '음소거 해제' : '음소거');
-  if (!fadeT) bgm.volume = muted ? 0 : vol / 100;
+  if (!fadeT && setVol) bgm.volume = muted ? 0 : vol / 100;
 }
 function fadeIn() {
   clearInterval(fadeT); const target = () => muted ? 0 : vol / 100; let k = 0;
@@ -394,33 +435,43 @@ function startMusic() {
     addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
   });
 }
-$('volRange').addEventListener('input', e => { vol = +e.target.value; if (vol > 0 && muted) muted = false; lsS('uni-vol', vol); lsS('uni-mute', muted ? '1' : '0'); applyVol(); });
+$('volRange').addEventListener('input', e => { vol = +e.target.value; if (vol > 0 && muted) muted = false; lsS('uni-vol', vol); lsS('uni-mute', muted ? '1' : '0'); if (parentBgm && parentBgm.dataset) parentBgm.dataset.fading = ''; applyVol(); });
 $('muteBtn').onclick = () => { muted = !muted; lsS('uni-mute', muted ? '1' : '0'); applyVol(); };
 addEventListener('keydown', e => { if (!e.target.closest('input,textarea') && (e.key === 'm' || e.key === 'M')) $('muteBtn').onclick(); });
-applyVol();
-if (!params.has('snap')) startMusic();
+applyVol(!PRESENT);   // 발표자 화면에서는 연수 사이트가 키우는 중인 음악 볼륨을 건드리지 않음
 $('namesBtn').onclick = () => { showNames = !showNames; $('namesBtn').setAttribute('aria-pressed', showNames); };
-$('rotateBtn').onclick = () => { controls.autoRotate = !controls.autoRotate; $('rotateBtn').setAttribute('aria-pressed', controls.autoRotate); };
-function full() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+$('rotateBtn').onclick = () => { if (syncBase !== null) { rotOn = !rotOn; $('rotateBtn').setAttribute('aria-pressed', rotOn); return; } controls.autoRotate = !controls.autoRotate; $('rotateBtn').setAttribute('aria-pressed', controls.autoRotate); };
+function full() {
+  let d = document, el = document.documentElement;
+  if (PRESENT) { try { d = window.parent.document; el = d.getElementById('uniOv') || el; } catch (e) {} }
+  if (d.fullscreenElement) d.exitFullscreen().catch(() => {}); else el.requestFullscreen?.().catch(() => {});
+}
 $('fullBtn').onclick = full;
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea')) return;
   if (e.key === 'f' || e.key === 'F') full();
-  if (e.key === ' ') { e.preventDefault(); startMusic(); replay(); }
+  if (e.key === ' ' && !SNAP) { e.preventDefault(); $('replayBtn').onclick(); }
 });
 
 /* ---------- 데이터 연결 ---------- */
-let auth = null, db = null;
+let auth = null, db = null, stopLive = () => {}, unsub = null;
+/* 처음 열면 별만 보입니다. 음악이 바로 나오면 잠시 뒤 여정이 시작되고, 브라우저가 소리를 막으면 시작 버튼을 보여 줍니다. */
+function openingGate() {
+  if (!bgm.getAttribute('src')) { journeyT = setTimeout(() => replay(0), LEAD); return; }
+  bgm.volume = 0;
+  bgm.play().then(() => { fadeIn(); journeyT = setTimeout(() => replay(0), LEAD); }).catch(() => { $('gate').hidden = false; });
+}
 async function connectLive() {
   const V = '10.12.2';
   await loadScript(`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-app-compat.js`);
   await Promise.all([loadScript(`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-firestore-compat.js`), loadScript(`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-auth-compat.js`)]);
   firebase.initializeApp(CFG); db = firebase.firestore(); auth = firebase.auth();
   /* 우주는 발표자만 볼 수 있습니다. 연수생에게는 '모두의 화면에 띄우기'를 눌렀을 때만 보입니다. */
-  let unsub = null;
+  let firstShown = false;
+  stopLive = () => { if (unsub) { unsub(); unsub = null; } };
   auth.onAuthStateChanged(u => {
     const on = !!u && u.email === window.PRESENTER_EMAIL; setAdmin(on);
-    if (on && !unsub) { $('empty').innerHTML = '아직 우주가 조용합니다.<br>연수 사이트에서 <b>⭐ 내 별 띄우기</b>를 하면 이곳에 별이 떠요.'; unsub = db.collection('universe').onSnapshot(snap => apply(snap.docs.map(d => [d.id, d.data()])), () => banner('우주를 불러오지 못했습니다. 새로고침해 주세요.')); }
+    if (on && !unsub) { $('empty').innerHTML = '아직 우주가 조용합니다.<br>연수 사이트에서 <b>⭐ 내 별 띄우기</b>를 하면 이곳에 별이 떠요.'; unsub = db.collection('universe').onSnapshot(snap => { apply(snap.docs.map(d => [d.id, d.data()])); if (!firstShown) { firstShown = true; openingGate(); } }, () => banner('우주를 불러오지 못했습니다. 새로고침해 주세요.')); }
     if (!on) {
       if (unsub) { unsub(); unsub = null; apply([]); }
       $('empty').innerHTML = '이 화면은 <b>발표자만</b> 열 수 있어요.<br>오른쪽 아래 <b>관리</b>에서 발표자 비밀번호로 로그인해 주세요.';
@@ -430,9 +481,9 @@ async function connectLive() {
 }
 
 /* 체험판: 예시 별 150개가 차례로 뜨고 길을 오갑니다 (?demo, ?fast) */
+function startDemoData() { startDemo.dataOnly = true; startDemo(); }
 function startDemo() {
-  banner('체험판입니다. 예시 선생님 별로 움직임을 보여 줍니다.');
-  setTimeout(() => banner(''), 5000);
+  if (!startDemo.dataOnly) { banner('체험판입니다. 예시 선생님 별로 움직임을 보여 줍니다.'); setTimeout(() => banner(''), 5000); }
   const fams = '김이박최정강조윤장임한오서신권황안송류홍', given = ['민지', '서연', '지훈', '현우', '수빈', '예린', '도윤', '하은', '준서', '유나', '지민', '태희', '승현', '다은', '경민', '소영', '재원', '나연', '우진', '혜린'];
   const rnd = hash('demo'); const all = [];
   const DG = Math.min(17, Math.max(1, +params.get('groups') || 17)), DN = Math.max(DG, +params.get('n') || 150), per = Math.round(DN / DG);
@@ -449,7 +500,8 @@ function startDemo() {
   }
   const local = () => { try { return Object.entries(JSON.parse(localStorage.getItem('uni-demo') || '{}')); } catch (e) { return []; } };
   const emit = () => apply([...all.filter(a => a.on).map(a => [a.id, { ...a.d, path: a.d.path.slice() }]), ...local()]);
-  if (params.has('fast')) { all.forEach(a => { a.on = true; a.d.path = a.plan.slice(); }); emit(); return; }
+  if (params.has('fast') || startDemo.dataOnly) { all.forEach(a => { a.on = true; a.d.path = a.plan.slice(); }); emit(); if (!startDemo.dataOnly) openingGate(); return; }
+  held = false;   // 천천히 모이는 체험판: 별과 길이 생기는 대로 그림
   let i = 0;
   const appear = setInterval(() => { if (i >= all.length) { clearInterval(appear); return; } all[i++].on = true; emit(); }, 120);
   setTimeout(() => setInterval(() => {
@@ -490,30 +542,46 @@ $('clearBtn').onclick = async () => {
 /* ---------- 모두의 화면에 띄우기 ----------
    발표자가 누르면 지금 우주를 작은 요약본(문서 1개)으로 저장하고, 연수 사이트에 신호를 보냅니다.
    참가자 화면은 요약본을 한 번만 읽어(1명당 읽기 1회) 같은 우주를 띄우고 여정을 재생합니다. */
-const SNAP = params.has('snap');
 let sharing = false;
-function makeSnapshot() {
-  const list = [...stars.values()], idx = new Map(list.map((s, i) => [s.id, i]));
-  return { v: 1, stars: list.map(s => [s.d.name || '', s.d.group || 0, s.d.lens || '']),
-    visits: list.map(s => (s.d.path || []).map(k => { const o = cardOwner.get(k); return o && o !== s.id && idx.has(o) ? idx.get(o) : -1; }).filter(j => j >= 0)) };
+/* 우주를 작은 요약본으로 만듭니다(별 이름·모둠·렌즈, 누가 누구에게 들렀는지). 발표자와 연수생 화면이 모두 이 요약본으로 그려서 별 위치까지 같습니다. */
+function snapFromDocs(docs) {
+  const owner = new Map(); docs.forEach(([id, d]) => (d.cards || []).forEach(k => owner.set(k, id)));
+  const idx = new Map(docs.map(([id], i) => [id, i]));
+  return { v: 1, stars: docs.map(([, d]) => [d.name || '', d.group || 0, d.lens || '']),
+    visits: docs.map(([id, d]) => (d.path || []).map(k => { const o = owner.get(k); return o && o !== id && idx.has(o) ? idx.get(o) : -1; }).filter(j => j >= 0)) };
 }
+function makeSnapshot() { return snapFromDocs([...stars].map(([id, s]) => [id, s.d])); }
 function applySnapshot(snap) {
   apply(snap.stars.map(([name, group, lens], i) => ['s' + i, { name, group, lens, cards: ['k' + i], path: (snap.visits[i] || []).map(j => 'k' + j) }]));
+}
+/* 연수생 화면에 신호를 보냅니다. snap이 있으면 요약본도 새로 저장합니다. 돌려주는 시각이 모두가 맞추는 기준입니다. */
+async function broadcast(snap) {
+  const show = Date.now();
+  if (DEMO) {
+    try { if (snap) localStorage.setItem('uni-snap', JSON.stringify(snap)); const K = 'live-demo-v1'; const d = JSON.parse(localStorage.getItem(K) || 'null') || { state: { slide: 1, recall: 0, lock: false, chatPaused: false }, chat: [] }; Object.assign(d.state, { uniShow: show, uniOpen: true }); localStorage.setItem(K, JSON.stringify(d)); } catch (e) {}
+    return show;
+  }
+  if (snap) await db.collection('live').doc('universe').set({ data: JSON.stringify(snap), at: firebase.firestore.FieldValue.serverTimestamp() });
+  await db.collection('live').doc('state').set({ uniShow: show, uniOpen: true }, { merge: true });
+  return show;
+}
+/* 함께 보는 중에 '다시 보기': 모든 화면이 다시 선 없이 시작해 같은 시각에 이어집니다. */
+async function replayTogether() {
+  $('replayBtn').disabled = true;
+  let show = Date.now();
+  try { show = await broadcast(null); } catch (e) { banner('연수생 화면에 보내지 못했습니다. 내 화면에서만 다시 보여 드려요.'); setTimeout(() => banner(''), 5000); }
+  syncJourney(show);
 }
 function renderShare() { $('shareBtn').textContent = sharing ? '📡 모두의 화면에서 닫기' : '📡 모두의 화면에 띄우기'; }
 $('shareBtn').onclick = async () => {
   if (!isAdmin) { $('adminBtn').onclick(); $('adminErr').textContent = '모두의 화면에 띄우려면 먼저 발표자로 로그인해 주세요.'; return; }
-  const b = $('shareBtn'); b.disabled = true;
+  const b = $('shareBtn'); b.disabled = true; startMusic();
   try {
     if (!sharing) {
-      const data = JSON.stringify(makeSnapshot()), show = Date.now();
-      if (DEMO) {
-        try { localStorage.setItem('uni-snap', data); const K = 'live-demo-v1'; const d = JSON.parse(localStorage.getItem(K) || 'null') || { state: { slide: 1, recall: 0, lock: false, chatPaused: false }, chat: [] }; Object.assign(d.state, { uniShow: show, uniOpen: true }); localStorage.setItem(K, JSON.stringify(d)); } catch (e) {}
-      } else {
-        await db.collection('live').doc('universe').set({ data, at: firebase.firestore.FieldValue.serverTimestamp() });
-        await db.collection('live').doc('state').set({ uniShow: show, uniOpen: true }, { merge: true });
-      }
-      sharing = true; feed('📡 연수생 화면에 우주를 띄웠습니다'); startMusic(); replay();
+      const snap = makeSnapshot(); stopLive();
+      resetScene(); applySnapshot(snap);
+      const show = await broadcast(snap);
+      sharing = true; feed('📡 연수생 화면에 우주를 띄웠습니다'); syncJourney(show);
     } else {
       if (DEMO) { try { const K = 'live-demo-v1'; const d = JSON.parse(localStorage.getItem(K) || 'null'); if (d) { d.state.uniOpen = false; localStorage.setItem(K, JSON.stringify(d)); } } catch (e) {} }
       else await db.collection('live').doc('state').set({ uniOpen: false }, { merge: true });
@@ -523,8 +591,10 @@ $('shareBtn').onclick = async () => {
   b.disabled = false; renderShare();
 };
 
+/* 연수생 화면: 발표자가 띄운 요약본을 한 번 읽고, 발표자가 띄운 시각에 맞춰 같은 여정을 봅니다. */
 async function startSnap() {
-  $('adminBtn').hidden = true; $('shareBtn').hidden = true; $('soundBox').hidden = true; bgm.removeAttribute('src');
+  $('adminBtn').hidden = true; $('shareBtn').hidden = true; $('soundBox').hidden = true; $('replayBtn').hidden = true;
+  const show = +params.get('v') || Date.now();
   let snap = null;
   try {
     if (DEMO) snap = JSON.parse(localStorage.getItem('uni-snap') || 'null');
@@ -538,12 +608,54 @@ async function startSnap() {
     }
   } catch (e) {}
   if (!snap) { banner('우주를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'); return; }
+  let current = JSON.stringify(snap);
   applySnapshot(snap);
-  setTimeout(replay, 1200);
+  syncJourney(show);
+  /* 발표자가 '모두 함께 다시 보기'를 누르면 연수 사이트가 이 함수를 부릅니다. 창을 새로 불러오지 않고 그 자리에서 선을 지우고 같은 시각에 다시 시작합니다. */
+  window.uniResync = async next => {
+    clearTimeout(journeyT); clearTimeout(replayEndT); clearComets(); shown.clear(); held = true; replaying = false; linesDirty = true;
+    try {
+      let data = null;
+      if (DEMO) data = localStorage.getItem('uni-snap');
+      else { const doc = await firebase.firestore().collection('live').doc('universe').get(); if (doc.exists) data = doc.data().data; }
+      if (data && data !== current) { current = data; resetScene(); applySnapshot(JSON.parse(data)); }
+    } catch (e) {}
+    syncJourney(next);
+  };
+}
+
+/* 발표자 화면(연수 사이트에서 '혼자가 아닌 별들'을 누름): 우주를 요약해 모두에게 띄우고, 같은 시각에 여정을 시작합니다. */
+async function startPresent() {
+  document.body.classList.add('present');
+  $('adminBtn').hidden = true; $('shareBtn').hidden = true;
+  $('replayBtn').textContent = '▶ 모두 함께 다시 보기';
+  $('empty').innerHTML = '우주를 불러오는 중입니다…';
+  try {
+    if (DEMO) {
+      startDemoData(); const snap = makeSnapshot(); resetScene(); applySnapshot(snap);
+      sharing = true; syncJourney(await broadcast(snap)); return;
+    }
+    const V = '10.12.2';
+    await loadScript(`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-app-compat.js`);
+    await Promise.all([loadScript(`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-firestore-compat.js`), loadScript(`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-auth-compat.js`)]);
+    firebase.initializeApp(CFG); db = firebase.firestore(); auth = firebase.auth();
+    const u = await new Promise(res => { const off = auth.onAuthStateChanged(x => { off(); res(x); }); });
+    if (!u || u.email !== window.PRESENTER_EMAIL) { $('empty').innerHTML = '발표자로 로그인되어 있지 않아요.<br>연수 사이트에서 발표자로 로그인한 뒤 다시 눌러 주세요.'; return; }
+    isAdmin = true;
+    const qs = await db.collection('universe').get();
+    const snap = snapFromDocs(qs.docs.map(d => [d.id, d.data()]));
+    $('empty').innerHTML = '아직 우주가 조용합니다.<br>연수 사이트에서 <b>⭐ 내 별 띄우기</b>를 하면 이곳에 별이 떠요.';
+    applySnapshot(snap);
+    let show = Date.now();
+    try { show = await broadcast(snap); sharing = true; feed('📡 모든 연수생 화면에 같은 우주를 띄웠습니다'); }
+    catch (e) { banner('연수생 화면에 보내지 못했습니다. 내 화면에서만 보여 드려요.'); }
+    syncJourney(show);
+  } catch (e) { banner('우주를 불러오지 못했습니다. 닫았다가 다시 눌러 주세요.'); }
 }
 
 renderLegend();
 if (SNAP) startSnap();
+else if (PRESENT) startPresent();
 else if (DEMO) startDemo();
 else connectLive().catch(() => banner('실시간 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.'));
 </script>
