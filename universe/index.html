@@ -234,7 +234,7 @@ function updateStar(s, d) {
 }
 
 /* ---------- 길(선): 내 별 ↔ 들른 선생님 별. 여러 번 오갈수록 굵고 밝아집니다 ---------- */
-const TIERS = [{ w: 1.1, o: 0.3 }, { w: 2.1, o: 0.46 }, { w: 3.2, o: 0.62 }, { w: 4.6, o: 0.8 }];
+const TIERS = [{ w: 0.8, o: 0.18 }, { w: 1.2, o: 0.26 }, { w: 1.7, o: 0.34 }, { w: 2.3, o: 0.44 }];   // 얇고 옅게(자주 오간 사이일수록 조금 굵고 진함)
 const tierObjs = TIERS.map(t => {
   const m = new THREE.LineMaterial({ linewidth: t.w, vertexColors: true, transparent: true, opacity: t.o, depthWrite: false });
   m.blending = THREE.AdditiveBlending; m.resolution.set(innerWidth, innerHeight);
@@ -279,7 +279,7 @@ function rebuildLines() {
 /* ---------- 이어지는 길(이동 애니메이션) ----------
    내 별에서 상대 별까지 곧은 선이 뻗어 나가며 이어지고, 선 끝에 작은 빛이 앞장섭니다. */
 const comets = [];
-const growMat = new THREE.LineMaterial({ linewidth: 2.4, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false });
+const growMat = new THREE.LineMaterial({ linewidth: 1.4, vertexColors: true, transparent: true, opacity: 0.6, depthWrite: false });
 growMat.blending = THREE.AdditiveBlending; growMat.resolution.set(innerWidth, innerHeight);
 const growObj = new THREE.LineSegments2(new THREE.LineSegmentsGeometry(), growMat); growObj.frustumCulled = false; growObj.visible = false; scene.add(growObj);
 addEventListener('resize', () => growMat.resolution.set(innerWidth, innerHeight));
