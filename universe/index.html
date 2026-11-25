@@ -352,7 +352,7 @@ function replay(offset) {
   clearTimeout(replayEndT); clearComets(); pending.clear(); shown.clear(); linesDirty = true; $('gate').hidden = true;
   const want = wantedVisits();
   if (!want.length) { held = false; replaying = false; $('replayBtn').disabled = false; feed('아직 그려진 길이 없어요'); return; }
-  replaying = true; held = true; $('replayBtn').disabled = true;
+  replaying = true; held = true; $('replayBtn').disabled = !SNAP;
   const maxStep = Math.max(...want.map(w => w.step)) + 1;
   const total = Math.min(80000, Math.max(34000, maxStep * 3500)) * PACE, dt = total / maxStep, dur = Math.max(4800 * PACE, dt * 2.6);
   for (const w of want) {
@@ -405,7 +405,10 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 /* ---------- 버튼 ---------- */
-$('replayBtn').onclick = () => { startMusic(); if (PRESENT || sharing) replayTogether(); else replay(0); };
+$('replayBtn').onclick = () => {
+  if (SNAP) { if (!stars.size) return; clearTimeout(journeyT); replay(0); return; }   // 연수생: 내 화면에서만 처음부터 다시
+  startMusic(); if (PRESENT || sharing) replayTogether(); else replay(0);
+};
 $('gateBtn').onclick = () => { $('gate').hidden = true; startMusic(); replay(0); };
 
 /* ---------- 배경음악: 다시 보기와 함께 처음부터 시작하고, 끝난 뒤에도 계속 흐릅니다(반복 재생) ---------- */
@@ -450,7 +453,7 @@ $('fullBtn').onclick = full;
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea')) return;
   if (e.key === 'f' || e.key === 'F') full();
-  if (e.key === ' ' && !SNAP) { e.preventDefault(); $('replayBtn').onclick(); }
+  if (e.key === ' ') { e.preventDefault(); $('replayBtn').onclick(); }
 });
 
 /* ---------- 데이터 연결 ---------- */
@@ -593,7 +596,8 @@ $('shareBtn').onclick = async () => {
 
 /* 연수생 화면: 발표자가 띄운 요약본을 한 번 읽고, 발표자가 띄운 시각에 맞춰 같은 여정을 봅니다. */
 async function startSnap() {
-  $('adminBtn').hidden = true; $('shareBtn').hidden = true; $('soundBox').hidden = true; $('replayBtn').hidden = true;
+  $('adminBtn').hidden = true; $('shareBtn').hidden = true; $('soundBox').hidden = true;
+  $('replayBtn').textContent = '▶ 다시 재생하기';
   const show = +params.get('v') || Date.now();
   let snap = null;
   try {
