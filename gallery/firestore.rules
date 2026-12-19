@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 발표자: 이 Google 계정으로 로그인했을 때만 숨기기·지우기·탭 전환을 할 수 있음
+    function presenter() {
+      return request.auth != null && request.auth.token.email == 'moohyun55555@gmail.com' && request.auth.token.email_verified == true;
+    }
+    function txt(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    // 한 줄 수업 카드: 누구나 읽고 새로 쓸 수 있음. 고치기·숨기기·지우기는 발표자만.
+    match /cards/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'grade', 'tools', 'intro', 'name', 'createdAt', 'hidden'])
+        && request.resource.data.kind in ['done', 'want', 'fail']
+        && txt(request.resource.data.grade, 1, 30)
+        && txt(request.resource.data.tools, 0, 60)
+        && txt(request.resource.data.intro, 1, 100)
+        && txt(request.resource.data.name, 0, 20)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.hidden == false;
+      allow update, delete: if presenter();
+    }
+
+    // 방명록(AIEDAP에게 바란다): 누구나 읽고 새로 쓸 수 있음. 숨기기·지우기는 발표자만.
+    match /wishes/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['cat', 'text', 'createdAt', 'hidden'])
+        && request.resource.data.cat in ['train', 'meet', 'level', 'etc']
+        && txt(request.resource.data.text, 1, 200)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.hidden == false;
+      allow update, delete: if presenter();
+    }
+
+    // 발표 진행 상태(휴대폰 탭 자동 전환): 누구나 읽고, 발표자만 씀.
+    match /live/{doc} {
+      allow read: if true;
+      allow write: if presenter();
+    }
+  }
+}

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIEDAP 교류 간담회 발표</title>
+<meta name="claude:search" content="교류 간담회 사례를 작은 미술관처럼 꾸민 발표 페이지입니다. 방향키로 전시실을 넘기며 발표하고, 참여자는 QR로 들어와 한 줄 수업 카드와 방명록 의견을 남기면 화면 벽에 액자와 포스트잇처럼 실시간으로 걸리고, 누르면 크게 볼 수 있습니다. 보라색 붓 터치 제목, 파스텔 액자, 가랜드 장식이 있는 갤러리 워크 콘셉트입니다. 실시간 게시판, 슬라이드 덱, 갤러리 월이라고도 부릅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 갤러리 워크 콘셉트: 따뜻한 흰 벽, 보라 붓 터치, 파스텔 액자 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15122a);--bg2:light-dark(#f2eefa,#1d1938);--ink:light-dark(#241f3a,#f1eefb);--mute:light-dark(#6f6a86,#aba5c7);--line:light-dark(#e6e1f1,#302a4f);--card:light-dark(#ffffff,#221e3d);--vio:light-dark(#5a34e6,#a892ff);--on-vio:light-dark(#ffffff,#15122a);--lav:light-dark(#e4d9fd,#3c3172);--t-lav:#cfc2f8;--t-yel:#f7d86c;--t-blu:#abc2f1;--t-pnk:#f6b8ce;--t-cor:#f29b7d;--t-mnt:#a3e2c5;--note-ink:#28223f;--sh:0 1em 2.2em -1.3em light-dark(rgb(70 45 150/.38),rgb(0 0 0/.7));--fh:clamp(70px,9vh,92px);
+--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M14 30C70 14 150 22 214 15C284 8 344 18 390 22L396 40C384 46 398 58 392 70C350 84 290 90 210 86C140 92 74 86 18 88L6 74C16 62 2 54 12 44Z'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,1.08vw,22px)/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow:hidden;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0;letter-spacing:-.025em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-mode="show">
+
+<style>
+#deck{position:fixed;inset:0 0 var(--fh) 0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;flex-direction:column;padding:clamp(40px,7vh,96px) max(4.5vw,16px) clamp(10px,2vh,24px);overflow:hidden;position:relative}
+.slide::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(26px,4.6vh,46px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 46'%3E%3Cpath d='M0 4Q75 26 150 4Q225 26 300 4' fill='none' stroke='%23b8afd6' stroke-width='1.4'/%3E%3Cpath d='M24 11h12l-6 15z' fill='%23f6b8ce'/%3E%3Cpath d='M69 15h12l-6 15z' fill='%23f7d86c'/%3E%3Cpath d='M114 11h12l-6 15z' fill='%23abc2f1'/%3E%3Cpath d='M174 11h12l-6 15z' fill='%23cfc2f8'/%3E%3Cpath d='M219 15h12l-6 15z' fill='%23f29b7d'/%3E%3Cpath d='M264 11h12l-6 15z' fill='%23a3e2c5'/%3E%3C/svg%3E") repeat-x 0 0/auto 100%;opacity:.9;pointer-events:none}
+.kicker{display:inline-block;background:var(--lav);color:var(--vio);padding:.3em .9em;font-size:.85em;font-weight:700;border-radius:999px}
+.hl{position:relative;display:inline-block;z-index:0;padding:0 .2em}
+.hl::before{content:"";position:absolute;inset:.12em -.25em -.02em;background:var(--lav);-webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat;z-index:-1}
+.room{display:flex;align-items:center;gap:.5em 1.1em;flex-wrap:wrap;margin-bottom:clamp(12px,2.6vh,36px)}
+.no{position:relative;z-index:0;display:inline-block;color:var(--on-vio);font-weight:800;padding:.35em 1.1em .4em;font-size:.95em;transform:rotate(-3deg)}
+.no::before{content:"";position:absolute;inset:0;background:var(--vio);-webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat;z-index:-1}
+.room h2{font-size:clamp(28px,3.1vw,64px)}
+.room p{margin:0;color:var(--mute);font-size:1.08em;flex-basis:100%}
+.fill{border-bottom:2px dashed var(--t-cor);color:light-dark(#c4532f,#f6a88c)}
+.art{position:relative;margin:0;cursor:zoom-in}
+.mat{position:relative;background:var(--card);border:.42em solid var(--tint,var(--t-lav));border-radius:1.05em;padding:1em 1.05em;box-shadow:var(--sh)}
+</style>
+
+<main id="deck">
+
+<!-- 입구 · 표지 -->
+<section class="slide cover" data-sec="0">
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw}
+.cover h1{font-size:clamp(36px,4.6vw,98px);margin:.5em 0 .4em;line-height:1.18}
+.cover .lead{font-size:1.2em;color:var(--mute);margin:0 0 1.5em}
+.guide{display:grid;gap:.55em}
+.guide div{display:grid;grid-template-columns:.8em 6.2em minmax(0,1fr) auto;align-items:center;gap:.8em;background:var(--card);border-radius:.9em;padding:.65em 1em;box-shadow:var(--sh)}
+.guide i{width:.8em;height:.8em;border-radius:50%;background:var(--c)}
+.guide b{color:var(--vio)}
+.guide span:last-child{color:var(--mute);font-weight:600}
+.who{margin:1.4em 0 0;font-weight:700}
+.hall{width:100%;height:auto;max-height:74vh}
+.hall .w{fill:var(--bg2)}.hall .k{fill:var(--ink)}.hall .ks{stroke:var(--ink)}.hall .c{fill:var(--card)}
+@media(max-width:860px){.cover{grid-template-columns:1fr;overflow-y:auto}.hall{max-height:38vh}}
+</style>
+<div>
+ <span class="kicker">AIEDAP 호남권역 교류 및 간담회 사례 나눔</span>
+ <h1>전북에서 호남으로,<br><span class="hl">나눔을 잇다</span></h1>
+ <p class="lead">20분짜리 작은 미술관에 오신 것을 환영합니다.</p>
+ <div class="guide" aria-label="관람 안내">
+  <div style="--c:var(--t-pnk)"><i></i><b>제1전시실</b><span>10월, 전북권 교류 간담회</span><span>4분</span></div>
+  <div style="--c:var(--t-yel)"><i></i><b>제2전시실</b><span>우리 교실에서 통한 AI 융합수업</span><span>9분</span></div>
+  <div style="--c:var(--t-blu)"><i></i><b>방명록</b><span>AIEDAP에게 바란다!</span><span>5분</span></div>
+ </div>
+ <p class="who">유등초등학교 조무현</p>
+</div>
+<svg class="hall" viewBox="0 0 640 500" role="img" aria-label="파스텔 색 종이 오리기 작품 세 점이 걸린 전시실과 관람 줄">
+ <rect class="w" x="0" y="0" width="640" height="500" rx="32"/>
+ <g opacity=".95"><rect class="k" x="62" y="102" width="156" height="200" rx="6"/><rect x="70" y="110" width="140" height="184" rx="3" fill="#f6b8ce"/>
+  <path d="M140 132c10 26 32 22 26 44 24 4 14 26-8 22 8 24-16 34-24 14-18 16-34-4-18-18-20-6-16-30 6-24-8-20 10-26 18-38z" fill="#f29b7d"/><circle cx="96" cy="262" r="6" fill="#fff"/><circle cx="182" cy="250" r="4" fill="#fff"/><circle cx="110" cy="140" r="5" fill="#fff"/></g>
+ <g><rect class="k" x="244" y="72" width="168" height="236" rx="6"/><rect x="252" y="80" width="152" height="220" rx="3" fill="#f7d86c"/>
+  <path d="M286 150c24-34 74-30 86 6 12 34-10 70-46 72-40 2-62-42-40-78z" fill="#7f9ee6"/><path d="M300 248c22-8 44-6 66 8" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M366 106c6 14 18 12 15 24 13 3 7 15-5 12 4 13-9 18-13 7-10 8-18-3-10-10-11-3-9-16 3-13-4-11 6-14 10-20z" fill="#5a34e6"/></g>
+ <g><rect class="k" x="436" y="114" width="148" height="182" rx="6"/><rect x="444" y="122" width="132" height="166" rx="3" fill="#abc2f1"/>
+  <circle cx="486" cy="176" r="26" fill="#f6b8ce"/><path d="M532 196c8 20 26 18 21 34 18 4 10 20-6 16 6 18-12 25-18 10-14 12-25-3-14-13-15-4-12-22 4-18-6-15 8-20 13-29z" fill="#a3e2c5"/></g>
+ <g class="c"><rect x="122" y="310" width="40" height="12" rx="2"/><rect x="310" y="316" width="44" height="12" rx="2"/><rect x="494" y="304" width="40" height="12" rx="2"/></g>
+ <rect x="0" y="392" width="640" height="108" fill="#000" opacity=".045"/>
+ <path d="M120 372Q220 420 320 372Q420 420 520 372" fill="none" stroke="#e0566a" stroke-width="7" stroke-linecap="round"/>
+ <g class="k"><rect x="113" y="364" width="14" height="80" rx="4"/><rect x="313" y="364" width="14" height="80" rx="4"/><rect x="513" y="364" width="14" height="80" rx="4"/><rect x="100" y="438" width="40" height="10" rx="5"/><rect x="300" y="438" width="40" height="10" rx="5"/><rect x="500" y="438" width="40" height="10" rx="5"/></g>
+ <g fill="#e8c35a"><circle cx="120" cy="362" r="9"/><circle cx="320" cy="362" r="9"/><circle cx="520" cy="362" r="9"/></g>
+</svg>
+</section>
+
+<!-- 제1전시실 · 간담회 한눈에 -->
+<section class="slide" data-sec="1">
+<style>
+.plaques{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,40px);margin:auto 0}
+.plaque{background:var(--card);border-radius:1.2em;padding:1.5em 1.4em 1.4em;box-shadow:var(--sh)}
+.plaque i{display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:50%;background:var(--c);margin-bottom:.9em}
+.plaque i svg{width:1.3em;height:1.3em;stroke:var(--note-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plaque small{display:block;color:var(--vio);font-weight:800;font-size:.9em}
+.plaque strong{display:block;font-size:1.65em;line-height:1.3;margin:.3em 0 .3em;font-weight:800;letter-spacing:-.02em}
+.plaque span{color:var(--mute)}
+@media(max-width:860px){.plaques{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="room"><span class="no">제1전시실</span><h2>10월, 전북권 교류 간담회</h2><p>여는 이야기 · 그날을 한눈에</p></header>
+<div class="plaques">
+ <div class="plaque"><i style="--c:var(--t-pnk)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><small>언제</small><strong><span class="fill">10월 ○○일</span></strong><span class="fill">○요일 오후 ○시</span></div>
+ <div class="plaque"><i style="--c:var(--t-yel)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><small>어디서</small><strong><span class="fill">○○○○</span></strong><span class="fill">전주</span></div>
+ <div class="plaque"><i style="--c:var(--t-blu)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></i><small>누가</small><strong>전북권 마스터교원 <span class="fill">○○명</span></strong><span class="fill">초·중·고 선생님</span></div>
+ <div class="plaque"><i style="--c:var(--t-lav)"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><small>무엇을</small><strong>아이디어 공유,<br>수업 사례 나눔</strong><span class="fill">주제별 대화</span></div>
+</div>
+</section>
+
+<!-- 제1전시실 · 그날의 장면 -->
+<section class="slide" data-sec="1">
+<style>
+.photos{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,52px);padding-top:.4em}
+.photo{display:flex;flex-direction:column;min-height:0}
+.photo .mat{flex:1;min-height:0;padding:.5em}
+.photo:nth-child(1){--tint:var(--t-pnk);transform:rotate(-1deg)}
+.photo:nth-child(2){--tint:var(--t-blu);transform:rotate(1deg)}
+.ph{position:relative;height:100%;min-height:6em;display:grid;place-items:center;background:var(--bg2);color:var(--mute);overflow:hidden;border-radius:.55em}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo figcaption{margin:.75em 0 0 .3em;font-weight:600;color:var(--mute)}
+@media(max-width:860px){.photos{grid-template-columns:1fr;overflow-y:auto}.photo .mat{min-height:40vh}}
+</style>
+<header class="room"><span class="no">제1전시실</span><h2>그날의 장면</h2></header>
+<div class="photos">
+ <figure class="art photo"><div class="mat"><div class="ph"><img src="img/photo1.jpg" alt="식탁에 둘러앉아 웃으며 이야기하는 선생님들"><span>사진 1</span></div></div><figcaption>웃음이 끊이지 않던 대화</figcaption></figure>
+ <figure class="art photo"><div class="mat"><div class="ph"><img src="img/photo2.jpg" alt="긴 식탁에 둘러앉아 이야기를 나누는 선생님들"><span>사진 2</span></div></div><figcaption>한 식탁에 둘러앉아 나눈 이야기</figcaption></figure>
+</div>
+</section>
+
+<!-- 제1전시실 · 좋았던 점 -->
+<section class="slide" data-sec="1" data-steps="3">
+<style>
+.goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,64px);margin:auto 0;align-items:start;position:relative}
+.good{text-align:center;display:grid;justify-items:center}
+.good .disc{width:min(13em,80%);aspect-ratio:1;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:var(--sh)}
+.good .disc svg{width:52%;height:auto}
+.good h3{font-size:1.6em;margin:.9em 0 .35em;color:var(--vio)}
+.good p{margin:0;color:var(--mute);font-size:1.05em;max-width:15em}
+.step{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;transform:none}
+@media(max-width:860px){.goods{grid-template-columns:1fr;overflow-y:auto}}
+</style>
+<header class="room"><span class="no">제1전시실</span><h2>그날, 무엇이 좋았나</h2><p>세 점의 작품으로 돌아보기</p></header>
+<div class="goods">
+ <div class="good step" data-step="1">
+  <div class="disc" style="--c:var(--t-lav)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="22" fill="#fff"/><path d="M41 66h18v8H41zM43 78h14v6H43z" fill="#28223f"/><path d="M50 4v10M14 40h10M76 40h10M24 14l7 7M76 14l-7 7" stroke="#5a34e6" stroke-width="5" stroke-linecap="round"/><path d="M44 46c2-6 10-6 12 0" stroke="#5a34e6" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+  <h3>아이디어 공유</h3><p>혼자서는 떠올리지 못한 활용법을 서로에게서 얻었어요.</p>
+ </div>
+ <div class="good step" data-step="2">
+  <div class="disc" style="--c:var(--t-yel)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="16" width="80" height="54" rx="4" fill="#fff"/><path d="M20 30h34M20 41h48M20 52h26" stroke="#5a34e6" stroke-width="5" stroke-linecap="round"/><path d="M46 70v12M32 86h36" stroke="#28223f" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="54" r="7" fill="#f29b7d"/></svg></div>
+  <h3>수업 사례 나눔</h3><p>실제 교실 이야기라 내일 바로 해 볼 수 있었어요.</p>
+ </div>
+ <div class="good step" data-step="3">
+  <div class="disc" style="--c:var(--t-blu)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="38" cy="36" r="13" fill="#fff"/><path d="M14 82c0-15 11-26 24-26s24 11 24 26z" fill="#fff"/><circle cx="66" cy="40" r="12" fill="#5a34e6"/><path d="M44 84c0-14 10-24 22-24s22 10 22 24z" fill="#5a34e6"/></svg></div>
+  <h3>사람이 남음</h3><p>끝나고도 연락하는 동료가 생겼어요.</p>
+ </div>
+</div>
+</section>
+
+<!-- 제1전시실 · 넘어가는 말 -->
+<section class="slide bridge" data-sec="1">
+<style>
+.bridge{justify-content:center}
+.bridge blockquote{margin:0;font-weight:800;font-size:clamp(34px,4.4vw,92px);line-height:1.3;letter-spacing:-.03em;max-width:15em;position:relative;z-index:1}
+.way{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;margin-top:1.4em;background:var(--vio);color:var(--on-vio);font-weight:800;padding:.6em 1.3em;border-radius:999px;font-size:1.1em;position:relative;z-index:1}
+.way svg{width:1.3em;height:1.3em}
+.cut{position:absolute;right:4vw;bottom:2vh;width:min(36vw,560px);height:auto;opacity:.95}
+@media(max-width:860px){.cut{opacity:.35}}
+</style>
+<blockquote>그날처럼, 오늘도<br><span class="hl">수업 하나를</span> 같이<br>들여다볼까요?</blockquote>
+<span class="way">제2전시실 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<svg class="cut" viewBox="0 0 400 320" aria-hidden="true"><rect x="190" y="20" width="180" height="230" rx="10" fill="#f7d86c"/><path d="M250 80c14 34 42 30 35 58 32 5 18 34-10 28 10 32-21 44-31 18-24 21-44-5-24-23-27-8-21-39 8-31-10-27 13-34 22-50z" fill="#f29b7d"/><circle cx="110" cy="200" r="78" fill="#abc2f1"/><path d="M80 170c20-10 40-6 56 12" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M40 60c8 20 24 18 20 34 18 3 10 20-6 16 6 18-12 25-18 10-14 12-25-3-14-13-15-4-12-22 4-18-6-15 8-20 14-29z" fill="#cfc2f8"/></svg>
+</section>
+
+<!-- 제2전시실 · 예시 카드 -->
+<section class="slide" data-sec="2">
+<style>
+.exs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,48px);align-items:start;font-size:.92em;padding-top:.3em}
+.exs .art:nth-child(1){--tint:var(--t-lav)}.exs .art:nth-child(2){--tint:var(--t-yel)}.exs .art:nth-child(3){--tint:var(--t-blu)}
+.ex .meta{display:flex;flex-wrap:wrap;gap:.35em;margin-bottom:.5em}
+.ex .meta span{background:var(--bg2);padding:.15em .7em;border-radius:999px;font-weight:700;font-size:.85em}
+.ex h3{font-size:1.35em;margin-bottom:.65em}
+.ex dl{margin:0;display:grid;gap:.6em}
+.ex dt{font-size:.8em;font-weight:800;color:var(--vio)}
+.ex dd{margin:0}
+.flow{list-style:none;margin:.2em 0 0;padding:0;display:grid;gap:.3em;counter-reset:f}
+.flow li{display:grid;grid-template-columns:1.7em minmax(0,1fr);align-items:center;font-size:.93em;counter-increment:f}
+.flow li::before{content:counter(f);width:1.35em;height:1.35em;border-radius:50%;background:var(--tint);color:var(--note-ink);font-weight:800;font-size:.8em;display:grid;place-items:center}
+.ex .who{display:flex;gap:.5em;align-items:baseline;margin:.9em 0 0;padding-top:.7em;border-top:1px solid var(--line);font-size:.9em}
+.ex .who span{color:var(--mute)}
+@media(max-width:860px){.exs{grid-template-columns:1fr;overflow-y:auto}}
+</style>
+<header class="room"><span class="no">제2전시실</span><h2>우리 교실에서 통한 AI 융합수업</h2><p>같이 들여다보고 나누기 · 간담회에서 나눈 수업</p></header>
+<div class="exs">
+ <figure class="art ex" data-type="ex" tabindex="0"><div class="mat">
+   <div class="meta"><span>6학년</span><span>사회</span></div>
+   <h3>민주주의·미디어 단원</h3>
+   <dl>
+    <dt>사용한 AI 디지털 도구</dt><dd>MIZOU</dd>
+    <dt>수업 흐름</dt><dd><ol class="flow"><li>개념 탐구: 민주주의와 미디어</li><li>일반화하기</li><li>프롬프트 원리 배우기</li><li>전이: 미디어 판별 AI 챗봇 설계</li></ol></dd>
+    <dt>소감</dt><dd><span class="fill">한 줄 소감</span></dd>
+   </dl>
+   <p class="who"><b>조무현</b><span>유등초등학교 · 개념기반탐구학습</span></p>
+ </div></figure>
+ <figure class="art ex" data-type="ex" tabindex="0"><div class="mat">
+   <div class="meta"><span class="fill">○학년</span><span class="fill">○○</span></div>
+   <h3><span class="fill">○○ 단원</span></h3>
+   <dl>
+    <dt>사용한 AI 디지털 도구</dt><dd><span class="fill">도구 이름</span></dd>
+    <dt>수업 흐름</dt><dd><ol class="flow"><li><span class="fill">1단계</span></li><li><span class="fill">2단계</span></li><li><span class="fill">3단계</span></li></ol></dd>
+    <dt>소감</dt><dd><span class="fill">한 줄 소감</span></dd>
+   </dl>
+   <p class="who"><b class="fill">○○○ 선생님</b><span class="fill">○○학교</span></p>
+ </div></figure>
+ <figure class="art ex" data-type="ex" tabindex="0"><div class="mat">
+   <div class="meta"><span class="fill">○학년</span><span class="fill">○○</span></div>
+   <h3><span class="fill">○○ 단원</span></h3>
+   <dl>
+    <dt>사용한 AI 디지털 도구</dt><dd><span class="fill">도구 이름</span></dd>
+    <dt>수업 흐름</dt><dd><ol class="flow"><li><span class="fill">1단계</span></li><li><span class="fill">2단계</span></li><li><span class="fill">3단계</span></li></ol></dd>
+    <dt>소감</dt><dd><span class="fill">한 줄 소감</span></dd>
+   </dl>
+   <p class="who"><b class="fill">○○○ 선생님</b><span class="fill">○○학교</span></p>
+ </div></figure>
+</div>
+</section>
+
+<!-- 제2전시실 · 한 줄 카드 쓰기 -->
+<section class="slide" data-sec="2">
+<style>
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(15em,24%) minmax(0,1fr);gap:clamp(16px,2.6vw,52px)}
+.qrbox{display:flex;flex-direction:column;gap:.7em;min-height:0}
+.qrbox h2{font-size:clamp(22px,2vw,42px)}
+.qr{background:#fff;padding:.6em;border:.4em solid var(--t-lav);border-radius:1em;width:100%;max-width:16em;aspect-ratio:1;display:grid;place-items:center;color:#555;font-size:.85em;text-align:center;box-shadow:var(--sh)}
+.qr svg{width:100%;height:auto;display:block}
+.short{margin:0;font-weight:700;font-size:1em;overflow-wrap:anywhere;color:var(--vio)}
+.hint{margin:.1em 0 0;font-weight:800;font-size:1.35em;line-height:1.4;letter-spacing:-.02em}
+.fields{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35em}
+.fields li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2em .75em;font-size:.88em;font-weight:600}
+.timer{align-self:flex-start;border:2px solid var(--vio);color:var(--vio);background:none;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px}
+.timer.run{background:var(--vio);color:var(--on-vio)}
+.timer.end{background:var(--t-cor);border-color:var(--t-cor);color:var(--note-ink)}
+.wallwrap{display:flex;flex-direction:column;min-height:0;position:relative;background:var(--bg2);border-radius:1.4em;padding:.9em 1.1em .4em}
+.wallhead{display:flex;align-items:center;gap:.6em 1em;flex-wrap:wrap;padding-bottom:.2em}
+.wallhead b{font-size:1.15em;font-weight:800}
+.wallhead span{color:var(--mute);font-size:.9em}
+.wallhead button{margin-left:auto;border:0;background:var(--vio);color:var(--on-vio);font-weight:800;padding:.45em 1.2em;border-radius:999px;min-height:44px}
+.gempty{position:absolute;inset:3.5em 0 0;display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:1.3em;pointer-events:none}
+@media(max-width:860px){.split{grid-template-columns:1fr;overflow-y:auto}.wallwrap{min-height:60vh}}
+</style>
+<header class="room"><span class="no">제2전시실</span><h2>한 줄 수업 카드</h2></header>
+<div class="split">
+ <aside class="qrbox">
+  <h2>휴대폰으로<br>카드를 걸어 주세요</h2>
+  <div class="qr">QR 준비 중</div>
+  <p class="short"></p>
+  <p class="hint"><span class="hl">해보고 싶은 수업이나</span><br><span class="hl">망한 수업도 좋아요.</span></p>
+  <ul class="fields"><li>학년·과목</li><li>사용한 도구</li><li>한 줄 수업 소개 또는 꿀팁</li></ul>
+  <button class="timer" id="timer" type="button">2:00 타이머</button>
+ </aside>
+ <div class="wallwrap">
+  <div class="wallhead"><b>지금 <span class="ncard">0</span>점 전시 중</b><span>작품을 누르면 크게 볼 수 있어요</span></div>
+  <div class="fit gallery" id="g1"></div>
+  <p class="gempty">첫 작품을 기다리는 중…</p>
+ </div>
+</div>
+</section>
+
+<!-- 제2전시실 · 같이 들여다보기 -->
+<section class="slide" data-sec="2">
+<header class="room"><span class="no">제2전시실</span><h2>같이 들여다보기</h2></header>
+<div class="wallwrap" style="flex:1">
+ <div class="wallhead"><b><span class="ncard">0</span>점의 수업</b><span>작품을 누르면 크게 볼 수 있어요</span><button id="rand" type="button">한 점 뽑기</button></div>
+ <div class="fit gallery" id="g2"></div>
+ <p class="gempty">아직 걸린 작품이 없어요</p>
+</div>
+</section>
+
+<!-- 제2전시실 · 넘어가는 말 -->
+<section class="slide bridge" data-sec="2">
+<blockquote>이렇게 나눌 자리,<br>앞으로 더 있으면<br><span class="hl">좋겠죠?</span></blockquote>
+<span class="way">방명록 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<svg class="cut" viewBox="0 0 400 320" aria-hidden="true"><rect x="40" y="40" width="150" height="190" rx="10" fill="#f6b8ce"/><circle cx="115" cy="120" r="40" fill="#fff" opacity=".85"/><rect x="215" y="70" width="150" height="190" rx="10" fill="#cfc2f8"/><path d="M290 110c12 28 36 25 30 49 27 4 15 29-9 24 9 27-18 37-27 15-20 18-38-4-20-19-23-7-18-33 6-26-8-23 12-29 20-43z" fill="#5a34e6"/><path d="M60 270h300" stroke="#e0566a" stroke-width="6" stroke-linecap="round"/></svg>
+</section>
+
+<!-- 방명록 · AIEDAP에게 바란다 -->
+<section class="slide" data-sec="3">
+<style>
+.split.book{grid-template-columns:minmax(13em,19%) minmax(0,1fr)}
+.cols{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,26px)}
+.col{display:flex;flex-direction:column;min-height:0;background:var(--bg2);border-radius:1.2em;padding:.7em .7em .3em}
+.col header{display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.1em .25em .2em}
+.col h3{font-size:1.2em;display:flex;align-items:center;gap:.45em}
+.col h3::before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--c)}
+.col header span{font-weight:800;color:var(--vio);background:var(--card);border-radius:999px;padding:.05em .65em;font-size:1em}
+.booknote{margin:0;color:var(--mute);line-height:1.5}
+.booknote b{color:var(--ink)}
+.total{margin:0;font-weight:800;font-size:1.2em}
+@media(max-width:860px){.split.book{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr));min-height:70vh}}
+</style>
+<header class="room"><span class="no">방명록</span><h2>AIEDAP에게 바란다!</h2><p>연수, 간담회, 레벨 시스템… 무엇이든 한두 줄로 남겨 주세요</p></header>
+<div class="split book">
+ <aside class="qrbox">
+  <div class="qr">QR 준비 중</div>
+  <p class="short"></p>
+  <p class="booknote">이름 없이 올라가요.<br>휴대폰 화면 위쪽 <b>[방명록]</b> 탭에서 쓰면 돼요.</p>
+  <p class="total">모두 <span class="nwish">0</span>개</p>
+ </aside>
+ <div class="cols">
+  <section class="col" style="--c:var(--t-yel)"><header><h3>연수</h3><span class="ncount" data-cat="train">0</span></header><div class="fit notes" data-cat="train"></div></section>
+  <section class="col" style="--c:var(--t-pnk)"><header><h3>간담회·교류</h3><span class="ncount" data-cat="meet">0</span></header><div class="fit notes" data-cat="meet"></div></section>
+  <section class="col" style="--c:var(--t-blu)"><header><h3>레벨 시스템</h3><span class="ncount" data-cat="level">0</span></header><div class="fit notes" data-cat="level"></div></section>
+  <section class="col" style="--c:var(--t-lav)"><header><h3>기타 운영</h3><span class="ncount" data-cat="etc">0</span></header><div class="fit notes" data-cat="etc"></div></section>
+ </div>
+</div>
+</section>
+
+<!-- 출구 -->
+<section class="slide exit" data-sec="4">
+<style>
+.exit{justify-content:center}
+.exit .kicker{align-self:flex-start}
+.exit h2{font-size:clamp(44px,6.4vw,136px);margin:.3em 0 .45em}
+.tally{display:flex;gap:clamp(16px,2vw,40px);flex-wrap:wrap}
+.tally div{display:grid;background:var(--card);border-radius:1.2em;padding:1em 1.6em;box-shadow:var(--sh);min-width:11em}
+.tally b{font-size:clamp(40px,4.4vw,92px);line-height:1;color:var(--vio);font-weight:800}
+.tally span{color:var(--mute);margin-top:.35em;font-weight:600}
+</style>
+<span class="kicker">오늘의 전시를 마치며</span>
+<h2><span class="hl">고맙습니다</span></h2>
+<div class="tally">
+ <div><b class="ncard">0</b><span>점의 수업 카드</span></div>
+ <div><b class="nwish">0</b><span>개의 방명록</span></div>
+</div>
+<p class="who">유등초등학교 조무현</p>
+<svg class="cut" viewBox="0 0 400 320" aria-hidden="true"><circle cx="300" cy="120" r="80" fill="#f7d86c"/><path d="M150 150c16 38 48 34 40 66 36 6 20 38-12 32 12 36-24 50-36 20-28 24-50-6-28-26-30-8-24-44 10-36-12-30 14-38 26-56z" fill="#abc2f1"/><rect x="250" y="210" width="110" height="80" rx="10" fill="#f6b8ce"/></svg>
+</section>
+
+</main>
+
+<!-- 작품 공통 모양 -->
+<style>
+.fit{--s:1;flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--s)*var(--w,250px)),1fr));gap:calc(var(--s)*1.2em) calc(var(--s)*1em);align-content:start;padding:calc(var(--s)*.9em) .3em .6em;font-size:calc(var(--s)*1em)}
+.fit.over{overflow-y:auto}
+.card.k-done{--tint:var(--t-lav)}.card.k-want{--tint:var(--t-blu)}.card.k-fail{--tint:var(--t-pnk)}
+.card .mat{padding:.8em .9em .85em;border-width:.34em}
+.card .kd{display:inline-block;font-size:.7em;font-weight:800;background:var(--tint);color:var(--note-ink);border-radius:999px;padding:.12em .6em;margin-bottom:.45em}
+.card .intro{margin:0;font-weight:700;font-size:1.05em;line-height:1.45;overflow-wrap:anywhere;letter-spacing:-.02em}
+.card .meta{display:flex;flex-wrap:wrap;gap:.1em .55em;margin-top:.6em;padding-top:.5em;border-top:1px solid var(--line);font-size:.74em;color:var(--mute)}
+.card .meta b{color:var(--ink)}
+.notes{--w:180px}
+.note{background:var(--pc);color:var(--note-ink);padding:1em .9em .9em;box-shadow:0 .7em 1.3em -.9em rgb(40 30 80/.45);transform:rotate(var(--r,0deg));border-radius:.25em}
+.note::before{content:"";position:absolute;left:50%;top:-.5em;width:3em;height:1.05em;margin-left:-1.5em;background:rgb(255 255 255/.6);border-radius:2px}
+.note p{margin:0;font-size:.98em;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+.notes[data-cat=train]{--pc:#fbe49a}.notes[data-cat=meet]{--pc:#f9cfdd}.notes[data-cat=level]{--pc:#c9d8f6}.notes[data-cat=etc]{--pc:#ddd3fb}
+.hide{position:absolute;top:-.55em;right:-.55em;width:2em;height:2em;border-radius:50%;border:0;background:#e0566a;color:#fff;font-weight:800;display:none;z-index:2;font-size:max(.9em,13px)}
+body.admin .art:hover .hide,body.admin .art:focus-within .hide{display:block}
+.new{animation:hang .7s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes hang{from{opacity:0;transform:translateY(-1.2em) scale(.92) rotate(-3deg)}}
+</style>
+
+<!-- 크게 보기 -->
+<style>
+#lb{position:fixed;inset:0;z-index:40;background:rgb(24 17 52/.88);display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;padding:2vh 4vw 3vh;color:#f4f1ff}
+#lb::before{content:"";position:absolute;left:50%;top:0;width:min(92vw,1150px);height:88%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgb(230 220 255/.3),transparent 66%);pointer-events:none}
+#lb .bar{display:flex;gap:1em;align-items:center;justify-self:stretch;justify-content:flex-end}
+#lb .bar span{margin-right:auto;opacity:.8;font-weight:600}
+#lb button{background:rgb(255 255 255/.14);border:0;color:#fff;border-radius:999px;padding:.45em 1.2em;min-height:44px;font-weight:700}
+#lb .stage{align-self:center;width:min(76vw,980px);max-height:100%;overflow:auto;padding:2.2em 1.6em 1em;position:relative;color:var(--ink)}
+#lb .big{font-size:clamp(20px,2.4vw,44px);cursor:default;transform:none}
+#lb .ex.big{font-size:clamp(15px,1.5vw,28px)}
+#lb .photo.big .mat{height:72vh}
+#lb .photo.big figcaption{color:#f4f1ff}
+#lb .note.big{font-size:clamp(22px,2.4vw,44px);padding:1.2em 1.1em}
+#lb .ask{margin:.3em 0 0;font-weight:800;font-size:clamp(22px,2.4vw,46px);min-height:1.2em;letter-spacing:-.02em}
+#lb .nav{display:flex;gap:.8em;margin-top:.6em}
+</style>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="작품 크게 보기">
+ <div class="bar"><span class="pos"></span><button class="x" type="button">닫기</button></div>
+ <div class="stage"></div>
+ <div style="display:grid;justify-items:center"><p class="ask"></p><div class="nav"><button type="button" class="pv">이전 작품</button><button type="button" class="nx">다음 작품</button></div></div>
+</div>
+
+<!-- 관람 동선 -->
+<style>
+#floor{position:fixed;left:50%;bottom:clamp(10px,1.6vh,18px);transform:translateX(-50%);max-width:calc(100vw - 24px);background:var(--card);border-radius:999px;box-shadow:0 .6em 1.8em -.8em rgb(60 40 130/.4);display:flex;align-items:center;gap:.35em;padding:.4em .5em;z-index:10;font-size:clamp(13px,.95vw,18px)}
+.rooms{list-style:none;margin:0;padding:0 .4em;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+.rooms li{display:flex;align-items:center}
+.rooms li+li::before{content:"";width:clamp(8px,1.6vw,34px);border-top:2px dotted var(--mute);opacity:.6}
+.rooms button{border:0;background:var(--bg2);border-radius:999px;padding:.4em 1em;font-weight:700;white-space:nowrap;min-height:40px}
+.rooms button.on{background:var(--vio);color:var(--on-vio)}
+.nb{border:0;background:none;border-radius:50%;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:1.35em;font-weight:700;color:var(--ink)}
+.nb:hover{background:var(--bg2)}
+.nb svg{width:1em;height:1em}
+#pg{font-weight:700;font-size:.9em;white-space:nowrap;color:var(--mute);padding:0 .3em}
+#chip{position:fixed;top:12px;right:14px;z-index:12;background:var(--vio);color:var(--on-vio);font-weight:700;font-size:13px;padding:.4em 1em;border-radius:999px;border:0;max-width:calc(100vw - 28px)}
+@media(max-width:700px){#pg{display:none}.rooms button{padding:.35em .7em}}
+</style>
+<nav id="floor" aria-label="관람 동선">
+ <button class="nb" id="prev" type="button" aria-label="이전">‹</button>
+ <ol class="rooms">
+  <li><button type="button" data-go="0">입구</button></li>
+  <li><button type="button" data-go="1">제1전시실</button></li>
+  <li><button type="button" data-go="2">제2전시실</button></li>
+  <li><button type="button" data-go="3">방명록</button></li>
+  <li><button type="button" data-go="4">출구</button></li>
+ </ol>
+ <span id="pg">1 / 11</span>
+ <button class="nb" id="next" type="button" aria-label="다음">›</button>
+ <button class="nb" id="fs" type="button" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+ <button class="nb" id="gear" type="button" aria-label="발표자 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</nav>
+<button id="chip" type="button" hidden>미리보기 · 체험 모드</button>
+
+<!-- 발표자 메뉴 -->
+<style>
+#panel{position:fixed;inset:0;z-index:50;background:rgb(24 17 52/.5);display:grid;place-items:center;padding:16px}
+.pbox{background:var(--bg);color:var(--ink);width:min(30em,100%);max-height:90vh;overflow:auto;border-radius:1.4em;padding:1.4em 1.5em;font-size:16px;display:grid;gap:1em;box-shadow:0 2em 4em -2em rgb(0 0 0/.5)}
+.pbox header{display:flex;justify-content:space-between;align-items:center}
+.pbox h3{font-size:1.35em}
+.pbox section{display:grid;gap:.55em}
+.pbox h4{margin:0;font-size:.95em;color:var(--vio)}
+.pbox button{border:1.5px solid var(--line);background:var(--card);border-radius:.8em;padding:.6em 1em;min-height:46px;font-weight:700;text-align:left}
+.pbox button.pri{background:var(--vio);border-color:var(--vio);color:var(--on-vio);text-align:center}
+.pbox button.dan{border-color:#e0566a;color:#e0566a}
+.pbox a{color:var(--vio);font-weight:700}
+.pbox .msg{margin:0;color:#e0566a;font-size:.9em;min-height:1.2em}
+.pbox .tip{margin:0;color:var(--mute);font-size:.86em;line-height:1.5}
+</style>
+<div id="panel" hidden>
+ <div class="pbox" role="dialog" aria-modal="true" aria-label="발표자 메뉴">
+  <header><h3>발표자 메뉴</h3><button type="button" id="p-close">닫기</button></header>
+  <section id="p-login">
+   <h4>발표자 로그인</h4>
+   <button type="button" class="pri" id="p-go">Google 계정으로 로그인</button>
+   <p class="msg" id="p-msg"></p>
+   <p class="tip">발표자 Google 계정으로 로그인하면 작품 숨기기, 엑셀 받기, 휴대폰 탭 자동 전환이 켜져요. 보기만 할 때는 로그인하지 않아도 돼요.</p>
+  </section>
+  <section id="p-admin" hidden>
+   <h4>전시 관리</h4>
+   <p class="tip">작품에 마우스를 올리면 빨간 × 버튼으로 숨길 수 있어요. 방명록으로 넘어가면 참여자 휴대폰도 [방명록] 탭으로 바뀌어요.</p>
+   <button type="button" id="p-unc">숨긴 수업 카드 되돌리기 (<span id="hid-c">0</span>)</button>
+   <button type="button" id="p-unw">숨긴 방명록 되돌리기 (<span id="hid-w">0</span>)</button>
+   <button type="button" id="p-xc">수업 카드 엑셀로 받기</button>
+   <button type="button" id="p-xw">방명록 엑셀로 받기</button>
+   <button type="button" class="dan" id="p-clear">전시 모두 비우기</button>
+   <button type="button" id="p-out">로그아웃</button>
+  </section>
+  <section id="p-demo" hidden>
+   <h4>체험 모드</h4>
+   <p class="tip">미리보기 화면이라 이 브라우저 안에서만 저장돼요. 실제 발표 주소에서는 Firebase에 바로 저장돼요.</p>
+   <button type="button" id="p-sc">샘플 수업 카드 20점 걸기</button>
+   <button type="button" id="p-sw">샘플 방명록 12개 남기기</button>
+   <a id="p-open" href="#write" target="_blank" rel="noopener">휴대폰 화면 새 탭으로 열기</a>
+  </section>
+  <p class="tip">주황 점선 글자는 채워 넣을 자리예요. 단축키: ← → 넘기기, F 전체 화면, Esc 닫기</p>
+ </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<style>
+#toast{position:fixed;left:50%;bottom:calc(var(--fh) + 12px);transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:.75em 1.2em;border-radius:999px;font-weight:700;font-size:15px;max-width:calc(100vw - 32px);text-align:center}
+body[data-mode=write] #toast{bottom:16px}
+</style>
+
+<!-- 휴대폰 입력 화면 (#write) -->
+<style>
+body[data-mode=write]{overflow:auto}
+body[data-mode=write] #deck,body[data-mode=write] #floor,body[data-mode=write] #chip{display:none!important}
+#m{max-width:560px;margin:0 auto;padding:44px 16px 40px;font-size:16px;line-height:1.55;position:relative}
+#m::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 46'%3E%3Cpath d='M0 4Q75 26 150 4Q225 26 300 4' fill='none' stroke='%23b8afd6' stroke-width='1.4'/%3E%3Cpath d='M24 11h12l-6 15z' fill='%23f6b8ce'/%3E%3Cpath d='M69 15h12l-6 15z' fill='%23f7d86c'/%3E%3Cpath d='M114 11h12l-6 15z' fill='%23abc2f1'/%3E%3Cpath d='M174 11h12l-6 15z' fill='%23cfc2f8'/%3E%3Cpath d='M219 15h12l-6 15z' fill='%23f29b7d'/%3E%3Cpath d='M264 11h12l-6 15z' fill='%23a3e2c5'/%3E%3C/svg%3E") repeat-x 0 0/auto 100%}
+.mhead h1{font-size:28px;margin:.5em 0 .2em}
+.mhead p{margin:0;color:var(--mute)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 0;margin-bottom:6px}
+.tabs button{border:0;background:var(--bg2);border-radius:14px;min-height:54px;font-weight:800;padding:.3em .4em;line-height:1.25}
+.tabs button small{font-weight:600;opacity:.8}
+.tabs button[aria-selected=true]{background:var(--vio);color:var(--on-vio)}
+#m form{display:grid;gap:16px}
+.mhint{margin:0;font-weight:800;font-size:20px;line-height:1.45;letter-spacing:-.02em}
+.mhint.soft{font-weight:600;font-size:17px;color:var(--mute)}
+.chips{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips legend{font-weight:800;margin-bottom:8px;padding:0}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.55em 1.05em;min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.chips input:checked+label{border-color:var(--vio);background:var(--lav);color:var(--vio)}
+.chips input:focus-visible+label{outline:3px solid var(--vio);outline-offset:2px}
+.fld{display:grid;gap:6px;font-weight:800;position:relative}
+.fld small{font-weight:500;color:var(--mute)}
+.fld input,.fld textarea{font:inherit;font-size:16px;font-weight:500;padding:.75em .9em;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:50px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--vio);outline:none;box-shadow:0 0 0 4px var(--lav)}
+.cnt{justify-self:end;font-weight:500;color:var(--mute);font-size:13px}
+.go{border:0;background:var(--vio);color:var(--on-vio);font-weight:800;font-size:18px;min-height:56px;border-radius:14px}
+.go:disabled{opacity:.6}
+.err{margin:0;color:#e0566a;font-weight:700;min-height:1.2em}
+#done{text-align:center;padding:40px 8px;display:grid;gap:14px;justify-items:center}
+#done .mat{--tint:var(--t-yel);padding:26px 30px}
+#done h2{font-size:26px}
+#done p{margin:0;color:var(--mute)}
+#done button{border:2px solid var(--vio);color:var(--vio);background:none;border-radius:999px;min-height:50px;padding:0 1.6em;font-weight:800}
+</style>
+<div id="m" hidden>
+ <header class="mhead"><span class="kicker">AIEDAP 호남 교류전</span><h1>오늘의 전시에 참여하기</h1><p>쓰신 내용은 발표 화면에 바로 걸려요.</p></header>
+ <div class="tabs" role="tablist">
+  <button role="tab" type="button" id="tab-card" data-tab="card" aria-selected="true">수업 카드</button>
+  <button role="tab" type="button" id="tab-wish" data-tab="wish" aria-selected="false">방명록<br><small>AIEDAP에게 바란다</small></button>
+ </div>
+ <form id="f-card" novalidate>
+  <p class="mhint"><span class="hl">해보고 싶은 수업이나 망한 수업도 좋아요.</span></p>
+  <fieldset class="chips"><legend>어떤 수업인가요?</legend>
+   <input type="radio" name="kind" id="k-done" value="done" checked><label for="k-done">해 본 수업</label>
+   <input type="radio" name="kind" id="k-want" value="want"><label for="k-want">해 보고 싶은 수업</label>
+   <input type="radio" name="kind" id="k-fail" value="fail"><label for="k-fail">망한 수업</label>
+  </fieldset>
+  <label class="fld" for="c-grade">학년·과목<input id="c-grade" maxlength="20" placeholder="예) 6학년 사회" autocomplete="off"></label>
+  <label class="fld" for="c-tools">사용한 도구<input id="c-tools" maxlength="40" placeholder="예) 제미나이, 노트북LM" autocomplete="off"></label>
+  <label class="fld" for="c-intro">한 줄 수업 소개 또는 꿀팁<textarea id="c-intro" maxlength="80" rows="3" placeholder="예) 학생들이 직접 AI 챗봇을 설계해 봤어요"></textarea><span class="cnt" data-for="c-intro">0/80</span></label>
+  <label class="fld" for="c-name">이름 <small>선택 · 쓰시면 발표 때 불러 드릴 수 있어요</small><input id="c-name" maxlength="12" placeholder="비워 두면 이름 없이 걸려요" autocomplete="off"></label>
+  <button class="go" type="submit">전시장에 걸기</button>
+  <p class="err" role="alert"></p>
+ </form>
+ <form id="f-wish" novalidate hidden>
+  <p class="mhint soft">연수, 간담회, 레벨 시스템… 무엇이든 한두 줄로 남겨 주세요. 이름 없이 올라가요.</p>
+  <fieldset class="chips"><legend>어느 분야인가요?</legend>
+   <input type="radio" name="cat" id="w-train" value="train" checked><label for="w-train">연수</label>
+   <input type="radio" name="cat" id="w-meet" value="meet"><label for="w-meet">간담회·교류</label>
+   <input type="radio" name="cat" id="w-level" value="level"><label for="w-level">레벨 시스템</label>
+   <input type="radio" name="cat" id="w-etc" value="etc"><label for="w-etc">기타 운영</label>
+  </fieldset>
+  <label class="fld" for="w-text">AIEDAP에게 바란다<textarea id="w-text" maxlength="150" rows="4" placeholder="예) 연수 자료를 미리 받아 볼 수 있으면 좋겠어요"></textarea><span class="cnt" data-for="w-text">0/150</span></label>
+  <button class="go" type="submit">방명록에 남기기</button>
+  <p class="err" role="alert"></p>
+ </form>
+ <div id="done" hidden>
+  <div class="mat"><h2 id="done-t">전시장에 걸렸어요!</h2></div>
+  <p>발표 화면을 확인해 보세요.</p>
+  <button type="button" id="again">하나 더 쓰기</button>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module">
+/* ───────── 설정 ───────── */
+const CONFIG = {
+  firebase: {
+    apiKey: "AIzaSyBnbBqLN4kIMmv6_mOQBj1WTB4RKXd5lrA",
+    authDomain: "aiedap-honam-gallery.firebaseapp.com",
+    projectId: "aiedap-honam-gallery",
+    storageBucket: "aiedap-honam-gallery.firebasestorage.app",
+    messagingSenderId: "143336054671",
+    appId: "1:143336054671:web:098366a2dd922b4e7875fa"
+  },
+  // 발표자 Google 계정. Firestore 보안 규칙의 이메일과 같아야 합니다.
+  presenterEmail: "moohyun55555@gmail.com",
+  // QR 아래에 보여 줄 짧은 주소(선택). 비워 두면 실제 주소를 보여 줍니다.
+  shortUrl: ""
+};
+/* ─────────────────────── */
+
+const KIND = { done: "완성작 · 해 본 수업", want: "구상작 · 해 보고 싶은 수업", fail: "실험작 · 망한 수업" };
+const CAT = { train: "연수", meet: "간담회·교류", level: "레벨 시스템", etc: "기타 운영" };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toastEl = $('#toast');
+let toastT;
+function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 3200); }
+
+/* 화면 모드: 발표(#없음) / 휴대폰 입력(#write) */
+const isWrite = () => location.hash === '#write';
+function applyMode() {
+  const w = isWrite();
+  document.body.dataset.mode = w ? 'write' : 'show';
+  $('#m').hidden = !w;
+  if (!w) requestAnimationFrame(() => { snap(); fitAll(); });
+}
+
+/* ───── 저장소: 체험 모드(미리보기용) ───── */
+function demoStore() {
+  const KEY = 'aiedap-gallery-demo';
+  let mem = { cards: [], wishes: [], part: 'card' };
+  const subs = { cards: new Set(), wishes: new Set(), part: new Set() };
+  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.cards) mem = v; } catch (e) {} };
+  const emit = () => { subs.cards.forEach(f => f(mem.cards)); subs.wishes.forEach(f => f(mem.wishes)); subs.part.forEach(f => f(mem.part)); };
+  let bc = null;
+  try { bc = new BroadcastChannel(KEY); bc.onmessage = () => { load(); emit(); }; } catch (e) {}
+  addEventListener('storage', e => { if (e.key === KEY) { load(); emit(); } });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} try { bc && bc.postMessage(1); } catch (e) {} emit(); };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  load();
+  return {
+    demo: true,
+    add(col, data) { mem[col].push({ ...data, id: uid(), t: Date.now(), hidden: false }); save(); return Promise.resolve(); },
+    on(col, f) { subs[col].add(f); f(mem[col]); },
+    onPart(f) { subs.part.add(f); f(mem.part); },
+    setPart(p) { if (mem.part !== p) { mem.part = p; save(); } },
+    setHidden(col, id, h) { const x = mem[col].find(d => d.id === id); if (x) { x.hidden = h; save(); } return Promise.resolve(); },
+    unhideAll(col) { mem[col].forEach(d => d.hidden = false); save(); return Promise.resolve(); },
+    clear() { mem.cards = []; mem.wishes = []; save(); return Promise.resolve(); },
+    seed(col, arr) { const t = Date.now(); arr.forEach((d, i) => mem[col].push({ ...d, id: uid() + i, t: t + i, hidden: false })); save(); },
+    onAuth(f) { f(true); }, login() {}, logout() {}
+  };
+}
+
+/* ───── 저장소: Firebase ───── */
+async function fireStore() {
+  const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const [{ initializeApp }, fs, au] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-firestore.js'), import(B + 'firebase-auth.js')]);
+  const app = initializeApp(CONFIG.firebase);
+  const db = fs.getFirestore(app), auth = au.getAuth(app);
+  const list = s => s.docs.map(d => { const x = d.data({ serverTimestamps: 'estimate' }); return { ...x, id: d.id, t: x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : Date.now() }; });
+  const wipe = async col => { const s = await fs.getDocs(fs.collection(db, col)); for (let i = 0; i < s.docs.length; i += 400) { const b = fs.writeBatch(db); s.docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); } };
+  return {
+    demo: false,
+    add(col, data) { return fs.addDoc(fs.collection(db, col), { ...data, createdAt: fs.serverTimestamp(), hidden: false }); },
+    on(col, f) { fs.onSnapshot(fs.query(fs.collection(db, col), fs.orderBy('createdAt')), s => f(list(s)), () => toast('전시 내용을 불러오지 못했어요. 연결을 확인해 주세요.')); },
+    onPart(f) { fs.onSnapshot(fs.doc(db, 'live', 'state'), s => f((s.data() || {}).part || 'card'), () => {}); },
+    setPart(p) { return fs.setDoc(fs.doc(db, 'live', 'state'), { part: p }).catch(() => {}); },
+    setHidden(col, id, h) { return fs.updateDoc(fs.doc(db, col, id), { hidden: h }); },
+    async unhideAll(col) { const s = await fs.getDocs(fs.collection(db, col)); const b = fs.writeBatch(db); s.docs.forEach(d => { if (d.data().hidden) b.update(d.ref, { hidden: false }); }); return b.commit(); },
+    async clear() { await wipe('cards'); await wipe('wishes'); },
+    onAuth(f) { au.onAuthStateChanged(auth, u => f(!!u && u.email === CONFIG.presenterEmail, u)); },
+    login() { return au.signInWithPopup(auth, new au.GoogleAuthProvider()); },
+    logout() { return au.signOut(auth); }
+  };
+}
+
+/* ───── 슬라이드 넘기기 ───── */
+const deck = $('#deck');
+const slides = $$('.slide', deck);
+let cur = 0, step = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepsOf(i) { return +(slides[i].dataset.steps || 0); }
+function showSteps(i, n) { $$('.step', slides[i]).forEach(e => e.classList.toggle('on', +e.dataset.step <= n)); }
+function go(i, back) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  deck.scrollTo({ left: i * deck.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  step = back ? stepsOf(i) : 0;
+  showSteps(i, step);
+  setCur(i);
+}
+function next() { if (step < stepsOf(cur)) { step++; showSteps(cur, step); } else if (cur < slides.length - 1) go(cur + 1); }
+function prev() { if (step > 0 && stepsOf(cur)) { step--; showSteps(cur, step); } else if (cur > 0) go(cur - 1, true); }
+function snap() { deck.scrollTo({ left: cur * deck.clientWidth }); }
+let lastPart = null, store = null, admin = false;
+function setCur(i) {
+  cur = i;
+  $('#pg').textContent = `${i + 1} / ${slides.length}`;
+  const sec = slides[i].dataset.sec;
+  $$('.rooms button').forEach(b => b.classList.toggle('on', b.dataset.go === sec));
+  const part = +sec >= 3 ? 'wish' : 'card';
+  if (admin && store && part !== lastPart) { lastPart = part; store.setPart(part); }
+  requestAnimationFrame(() => $$('.fit', slides[i]).forEach(fit));
+}
+let scT;
+deck.addEventListener('scroll', () => {
+  clearTimeout(scT);
+  scT = setTimeout(() => { const i = Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth)); if (i !== cur) { step = stepsOf(i); showSteps(i, step); setCur(i); } }, 140);
+});
+$('#next').onclick = next;
+$('#prev').onclick = prev;
+$$('.rooms button').forEach(b => b.onclick = () => go(slides.findIndex(s => s.dataset.sec === b.dataset.go)));
+function toggleFS() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); }
+$('#fs').onclick = toggleFS;
+$$('.step').forEach(e => e.classList.remove('on'));
+
+/* ───── 넘치면 저절로 줄이기 ───── */
+function fit(el) {
+  if (!el.clientHeight) return;
+  el.classList.remove('over');
+  el.style.setProperty('--s', 1);
+  if (el.scrollHeight <= el.clientHeight + 1) return;
+  let lo = 0.34, hi = 1;
+  for (let k = 0; k < 9; k++) { const m = (lo + hi) / 2; el.style.setProperty('--s', m); if (el.scrollHeight <= el.clientHeight + 1) lo = m; else hi = m; }
+  el.style.setProperty('--s', lo);
+  el.classList.toggle('over', el.scrollHeight > el.clientHeight + 1);
+}
+function fitAll() { $$('.fit').forEach(fit); }
+const deckRO = new ResizeObserver(() => { snap(); fitAll(); });
+deckRO.observe(deck);
+if (document.fonts) document.fonts.ready.then(fitAll);
+
+/* ───── 작품 만들기 ───── */
+function cardEl(d) {
+  const f = document.createElement('figure');
+  f.className = 'art card k-' + (KIND[d.kind] ? d.kind : 'done');
+  f.dataset.id = d.id; f.dataset.type = 'card'; f.tabIndex = 0;
+  f.innerHTML = '<div class="mat"><span class="kd"></span><p class="intro"></p><div class="meta"><b></b><span class="tl"></span><span class="nm"></span></div></div><button class="hide" type="button" aria-label="이 작품 숨기기">×</button>';
+  $('.kd', f).textContent = KIND[d.kind] || KIND.done;
+  $('.intro', f).textContent = d.intro || '';
+  $('b', f).textContent = d.grade || '';
+  $('.tl', f).textContent = d.tools || '';
+  $('.nm', f).textContent = d.name ? d.name + ' 선생님' : '';
+  if (!d.tools) $('.tl', f).remove();
+  if (!d.name) $('.nm', f).remove();
+  return f;
+}
+function noteEl(d) {
+  const f = document.createElement('figure');
+  f.className = 'art note'; f.dataset.id = d.id; f.dataset.type = 'wish'; f.tabIndex = 0;
+  let h = 0; for (const c of String(d.id)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  f.style.setProperty('--r', ((Math.abs(h) % 7) - 3) * 0.6 + 'deg');
+  f.innerHTML = '<p></p><button class="hide" type="button" aria-label="이 의견 숨기기">×</button>';
+  $('p', f).textContent = d.text || '';
+  return f;
+}
+function sync(box, items, make) {
+  const have = new Map($$(':scope > .art', box).map(e => [e.dataset.id, e]));
+  const keep = new Set();
+  items.forEach((d, i) => {
+    let e = have.get(d.id);
+    if (!e) { e = make(d); if (box.dataset.ready) e.classList.add('new'); }
+    keep.add(d.id);
+    if (box.children[i] !== e) box.insertBefore(e, box.children[i] || null);
+  });
+  have.forEach((e, id) => { if (!keep.has(id)) e.remove(); });
+  box.dataset.ready = '1';
+  fit(box);
+}
+
+let cards = [], wishes = [];
+function renderCards() {
+  const vis = cards.filter(d => !d.hidden).sort((a, b) => a.t - b.t);
+  $$('.gallery').forEach(b => sync(b, vis, cardEl));
+  $$('.ncard').forEach(e => e.textContent = vis.length);
+  $$('.gempty').forEach(e => e.hidden = vis.length > 0);
+  $('#hid-c').textContent = cards.length - vis.length;
+  if (!lb.hidden) refreshLB();
+}
+function renderWishes() {
+  const vis = wishes.filter(d => !d.hidden).sort((a, b) => a.t - b.t);
+  $$('.notes').forEach(b => sync(b, vis.filter(d => d.cat === b.dataset.cat), noteEl));
+  $$('.ncount').forEach(e => e.textContent = vis.filter(d => d.cat === e.dataset.cat).length);
+  $$('.nwish').forEach(e => e.textContent = vis.length);
+  $('#hid-w').textContent = wishes.length - vis.length;
+  if (!lb.hidden) refreshLB();
+}
+
+/* ───── 누르면 크게 보기 ───── */
+const lb = $('#lb');
+let lbBox = null, lbId = null, lbCur = null;
+function lbList() { return lbBox ? $$(':scope > .art', lbBox) : []; }
+function openLB(el) { lbBox = el.parentElement; showLB(el); lb.hidden = false; $('.x', lb).focus(); }
+function showLB(el) {
+  if (!el) { closeLB(); return; }
+  const l = lbList();
+  const c = el.cloneNode(true);
+  c.classList.remove('new'); c.classList.add('big'); c.removeAttribute('tabindex');
+  const hb = $('.hide', c); if (hb) hb.remove();
+  $('.stage', lb).replaceChildren(c);
+  $('.ask', lb).textContent = el.dataset.type === 'card' ? '해 보시니 어떠셨어요?' : '';
+  const i = l.indexOf(el);
+  $('.pos', lb).textContent = l.length > 1 ? `${i + 1} / ${l.length}` : '';
+  $('.nav', lb).hidden = l.length < 2;
+  lbId = el.dataset.id || null;
+  lbCur = el;
+}
+function moveLB(d) { const l = lbList(); if (!l.length) return; let i = l.indexOf(lbCur); i = (i + d + l.length) % l.length; showLB(l[i]); }
+function refreshLB() { if (!lbId) return; const el = lbList().find(e => e.dataset.id === lbId); if (el) showLB(el); else closeLB(); }
+function closeLB() { lb.hidden = true; lbBox = null; lbId = null; lbCur = null; }
+$('.x', lb).onclick = closeLB;
+$('.pv', lb).onclick = () => moveLB(-1);
+$('.nx', lb).onclick = () => moveLB(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+document.addEventListener('click', e => {
+  if (isWrite()) return;
+  const h = e.target.closest('.hide');
+  if (h) { e.stopPropagation(); const a = h.closest('.art'); Promise.resolve(store && store.setHidden(a.dataset.type === 'card' ? 'cards' : 'wishes', a.dataset.id, true)).catch(() => toast('숨기지 못했어요. 로그인 상태를 확인해 주세요.')); return; }
+  const a = e.target.closest('.art');
+  if (a && !a.closest('#lb')) openLB(a);
+});
+$('#rand').onclick = () => { const l = $$('#g2 > .art'); if (l.length) openLB(l[Math.floor(Math.random() * l.length)]); else toast('아직 걸린 작품이 없어요'); };
+
+/* ───── 키보드 ───── */
+addEventListener('keydown', e => {
+  if (isWrite() || e.target.closest('input,textarea,select')) return;
+  if (!$('#panel').hidden) { if (e.key === 'Escape') $('#panel').hidden = true; return; }
+  if (!lb.hidden) {
+    if (e.key === 'Escape') closeLB();
+    else if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); moveLB(1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); moveLB(-1); }
+    return;
+  }
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('art')) { openLB(e.target); return; }
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') toggleFS();
+});
+
+/* ───── 타이머 ───── */
+let tmr = null;
+$('#timer').onclick = () => {
+  const b = $('#timer');
+  if (tmr) { clearInterval(tmr); tmr = null; b.textContent = '2:00 타이머'; b.classList.remove('run', 'end'); return; }
+  let left = 120; b.classList.remove('end'); b.classList.add('run');
+  const tick = () => {
+    b.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    if (left-- <= 0) { clearInterval(tmr); tmr = null; b.textContent = '시간 끝!'; b.classList.remove('run'); b.classList.add('end'); }
+  };
+  tick(); tmr = setInterval(tick, 1000);
+};
+
+/* ───── QR ───── */
+function writeURL() { return location.href.split('#')[0] + '#write'; }
+function drawQR() {
+  const url = writeURL();
+  $$('.qr').forEach(b => {
+    if (window.qrcode) { try { const q = window.qrcode(0, 'M'); q.addData(url); q.make(); b.innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); } catch (e) { b.textContent = 'QR을 만들지 못했어요'; } }
+    else b.textContent = 'QR을 불러오지 못했어요';
+  });
+  $$('.short').forEach(p => p.textContent = CONFIG.shortUrl || url.replace(/^https?:\/\//, ''));
+}
+
+/* ───── 사진 자리: 파일이 없으면 자리 표시 ───── */
+$$('.ph img').forEach(img => {
+  const gone = () => img.remove();
+  img.addEventListener('error', gone);
+  if (img.complete && !img.naturalWidth) gone();
+});
+
+/* ───── 발표자 메뉴 ───── */
+$('#gear').onclick = () => { $('#panel').hidden = false; };
+$('#chip').onclick = () => { $('#panel').hidden = false; };
+$('#p-close').onclick = () => { $('#panel').hidden = true; };
+$('#panel').addEventListener('click', e => { if (e.target.id === 'panel') $('#panel').hidden = true; });
+function setAdmin(ok, user) {
+  admin = !!ok;
+  document.body.classList.toggle('admin', admin);
+  $('#p-login').hidden = admin;
+  $('#p-admin').hidden = !admin;
+  $('#p-demo').hidden = !(store && store.demo);
+  $('#p-out').hidden = !!(store && store.demo);
+  $('#p-msg').textContent = user && !ok ? '발표자 계정이 아니에요. 발표자 Google 계정으로 다시 로그인해 주세요.' : '';
+  if (admin) { lastPart = null; setCur(cur); }
+}
+$('#p-go').onclick = async () => {
+  const m = $('#p-msg'); m.textContent = '로그인 창을 여는 중…';
+  try { await store.login(); m.textContent = ''; }
+  catch (e) { m.textContent = e && e.code === 'auth/popup-blocked' ? '팝업이 막혔어요. 주소창에서 팝업을 허용해 주세요.' : '로그인하지 못했어요. 다시 눌러 주세요.'; }
+};
+$('#p-out').onclick = () => store.logout();
+$('#p-unc').onclick = () => store.unhideAll('cards').then(() => toast('숨긴 수업 카드를 되돌렸어요')).catch(() => toast('되돌리지 못했어요'));
+$('#p-unw').onclick = () => store.unhideAll('wishes').then(() => toast('숨긴 방명록을 되돌렸어요')).catch(() => toast('되돌리지 못했어요'));
+let armed = false;
+$('#p-clear').onclick = async e => {
+  const b = e.currentTarget;
+  if (!armed) { armed = true; b.textContent = '한 번 더 누르면 모두 지워져요'; setTimeout(() => { if (armed) { armed = false; b.textContent = '전시 모두 비우기'; } }, 4000); return; }
+  armed = false; b.textContent = '지우는 중…';
+  try { await store.clear(); toast('전시를 모두 비웠어요'); } catch (err) { toast('지우지 못했어요'); }
+  b.textContent = '전시 모두 비우기';
+};
+const when = t => new Date(t).toLocaleString('ko-KR');
+function csv(rows) { return '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'); }
+function save(name, text) {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+  catch (e) { toast('이 화면에서는 파일을 받을 수 없어요'); }
+}
+$('#p-xc').onclick = () => save('수업카드.csv', csv([['종류', '학년·과목', '사용한 도구', '한 줄 소개·꿀팁', '이름', '숨김', '시간'], ...cards.map(d => [KIND[d.kind] || '', d.grade, d.tools, d.intro, d.name, d.hidden ? '숨김' : '', when(d.t)])]));
+$('#p-xw').onclick = () => save('방명록.csv', csv([['분야', '의견', '숨김', '시간'], ...wishes.map(d => [CAT[d.cat] || '', d.text, d.hidden ? '숨김' : '', when(d.t)])]));
+
+const SAMPLE_CARDS = [
+  ['done', '5학년 국어', '제미나이', '토론 전에 AI에게 반대 의견을 먼저 물어보게 했어요', '김민정'],
+  ['fail', '3학년 미술', 'AI 그림 도구', '로그인만 하다가 40분이 끝났어요', ''],
+  ['want', '4학년 과학', '노트북LM', '실험 보고서를 모아 우리 반만의 과학 사전을 만들고 싶어요', ''],
+  ['done', '6학년 수학', '통그라미', '급식 잔반을 직접 재서 그래프로 그려 봤어요', ''],
+  ['done', '중2 정보', '엔트리', '손글씨를 학습시키는 분류 모델을 만들었어요', '이준호'],
+  ['fail', '5학년 영어', 'AI 말하기 앱', '교실이 시끄러워서 음성 인식이 하나도 안 됐어요', ''],
+  ['done', '2학년 통합', '캔바', '우리 동네 소개 그림책을 AI와 함께 엮었어요', ''],
+  ['want', '6학년 도덕', '제미나이', 'AI가 맞장구만 치는 이유를 같이 따져 보고 싶어요', ''],
+  ['done', '4학년 사회', '구글 어스', '고장의 옛날과 오늘 모습을 겹쳐 비교했어요', ''],
+  ['done', '고1 통합사회', 'ChatGPT', '프롬프트를 바꾸면 답이 어떻게 달라지는지 비교했어요', ''],
+  ['fail', '6학년 실과', 'AI 코딩 도우미', '학생들이 코드를 통째로 복사해서 아무도 이해를 못 했어요', ''],
+  ['done', '5학년 과학', '패들렛', '모둠 실험 결과를 한 화면에 모아 공통점을 찾았어요', '박소연'],
+  ['done', '3학년 국어', '클로바노트', '짝과 나눈 대화를 받아 적어 생각 지도로 만들었어요', ''],
+  ['want', '중1 국어', '노트북LM', '소설 속 인물에게 질문하는 인터뷰 수업을 해 보고 싶어요', ''],
+  ['done', '6학년 사회', 'KOSIS, 제미나이', '인구 변화 자료로 우리 지역의 10년 뒤를 예측했어요', ''],
+  ['done', '4학년 음악', '송메이커', '친구들이 만든 리듬을 이어 붙여 학급 노래를 만들었어요', ''],
+  ['fail', '5학년 사회', 'AI 퀴즈 생성기', '틀린 문제가 섞여 나와서 정답 시비가 붙었어요', ''],
+  ['done', '1학년 수학', '띵커벨', '수 세기 놀이를 태블릿으로 했더니 집중이 오래 갔어요', ''],
+  ['want', '6학년 미술', '캔바', '졸업 앨범 표지를 학생들이 직접 디자인하게 하고 싶어요', ''],
+  ['done', '중3 과학', '구글 시트', '반 전체 측정값을 모아 오차가 생긴 까닭을 토론했어요', '']
+].map(([kind, grade, tools, intro, name]) => ({ kind, grade, tools, intro, name }));
+const SAMPLE_WISHES = [
+  ['train', '연수 자료를 미리 받아 볼 수 있으면 좋겠어요'], ['train', '실습 시간이 조금 더 길었으면 해요'], ['train', '초등과 중등 연수를 나눠 주시면 좋겠어요'],
+  ['meet', '권역 간담회를 학기마다 한 번씩 열어 주세요'], ['meet', '주제별 테이블로 나눠 이야기하니 좋았어요. 계속해 주세요'], ['meet', '방학 중 일정이 참여하기 편해요'],
+  ['level', '레벨 기준을 좀 더 구체적으로 알려 주세요'], ['level', '레벨이 오르면 어떤 활동이 열리는지 궁금해요'], ['level', '활동 실적 입력이 조금 번거로워요'],
+  ['etc', '공유마당 검색이 더 쉬워지면 좋겠어요'], ['etc', '우수 수업 사례를 영상으로도 모아 주세요'], ['etc', '안내 공문이 조금 더 일찍 오면 좋겠어요']
+].map(([cat, text]) => ({ cat, text }));
+$('#p-sc').onclick = () => { store.seed('cards', SAMPLE_CARDS); toast('샘플 수업 카드 20점을 걸었어요'); };
+$('#p-sw').onclick = () => { store.seed('wishes', SAMPLE_WISHES); toast('샘플 방명록 12개를 남겼어요'); };
+
+/* ───── 휴대폰 입력 화면 ───── */
+let tab = 'card', partSeen = false;
+function setTab(t) {
+  tab = t;
+  $$('#m [role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $('#f-card').hidden = t !== 'card';
+  $('#f-wish').hidden = t !== 'wish';
+  $('#done').hidden = true;
+}
+$$('#m [role=tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+const dirty = t => t === 'card' ? ['c-grade', 'c-tools', 'c-intro', 'c-name'].some(i => $('#' + i).value.trim()) : !!$('#w-text').value.trim();
+function onPart(p) {
+  if (!isWrite()) return;
+  if (!partSeen) { partSeen = true; setTab(p); return; }
+  if (p === tab) return;
+  if (dirty(tab)) toast(p === 'wish' ? '발표가 방명록으로 넘어갔어요. 다 쓰신 뒤 위의 [방명록] 탭을 눌러 주세요.' : '수업 카드 차례예요. 위의 [수업 카드] 탭을 눌러 주세요.');
+  else { setTab(p); toast(p === 'wish' ? '방명록이 열렸어요. 의견을 남겨 주세요!' : '수업 카드 차례예요.'); }
+}
+function updCnt() { $$('.cnt').forEach(c => { const f = $('#' + c.dataset.for); c.textContent = `${f.value.length}/${f.maxLength}`; }); }
+$$('#c-intro,#w-text').forEach(f => f.addEventListener('input', updCnt));
+const withTimeout = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('slow')), 12000))]);
+function showDone(t) { $('#f-card').hidden = true; $('#f-wish').hidden = true; $('#done-t').textContent = t === 'card' ? '전시장에 걸렸어요!' : '방명록에 남겼어요!'; $('#done').hidden = false; }
+$('#again').onclick = () => setTab(tab);
+async function submit(form, col, data, okMsg) {
+  const err = $('.err', form), btn = $('.go', form), label = btn.textContent;
+  err.textContent = ''; btn.disabled = true; btn.textContent = '올리는 중…';
+  try { await withTimeout(store.add(col, data)); form.reset(); updCnt(); showDone(okMsg); }
+  catch (x) { err.textContent = x && x.message === 'slow' ? '연결이 느려요. 발표 화면에 걸렸는지 확인한 뒤 다시 눌러 주세요.' : '올리지 못했어요. 잠시 후 다시 눌러 주세요.'; }
+  btn.disabled = false; btn.textContent = label;
+}
+$('#f-card').addEventListener('submit', e => {
+  e.preventDefault();
+  const grade = $('#c-grade').value.trim(), intro = $('#c-intro').value.trim();
+  if (!grade || !intro) { $('.err', e.target).textContent = '학년·과목과 한 줄 소개(또는 꿀팁)는 꼭 써 주세요.'; return; }
+  if (!store) { $('.err', e.target).textContent = '연결 중이에요. 잠시 후 다시 눌러 주세요.'; return; }
+  submit(e.target, 'cards', { kind: $('#f-card input[name=kind]:checked').value, grade, tools: $('#c-tools').value.trim(), intro, name: $('#c-name').value.trim() }, 'card');
+});
+$('#f-wish').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('#w-text').value.trim();
+  if (!text) { $('.err', e.target).textContent = '의견을 한 줄 써 주세요.'; return; }
+  if (!store) { $('.err', e.target).textContent = '연결 중이에요. 잠시 후 다시 눌러 주세요.'; return; }
+  submit(e.target, 'wishes', { cat: $('#f-wish input[name=cat]:checked').value, text }, 'wish');
+});
+
+/* ───── 시작 ───── */
+addEventListener('hashchange', applyMode);
+applyMode();
+drawQR();
+setCur(0);
+(async () => {
+  const live = /(^|\.)github\.io$/.test(location.hostname);
+  try { store = await fireStore(); }
+  catch (e) {
+    if (live) { const c = $('#chip'); c.hidden = false; c.textContent = 'Firebase에 연결하지 못했어요 · 새로고침해 주세요'; toast('Firebase에 연결하지 못했어요.'); return; }
+    store = demoStore();
+    $('#chip').hidden = false;
+  }
+  store.on('cards', l => { cards = l; renderCards(); });
+  store.on('wishes', l => { wishes = l; renderWishes(); });
+  store.onPart(onPart);
+  store.onAuth(setAdmin);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
