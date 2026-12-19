@@ -9,13 +9,22 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;display:grid;place-items:center}
 #app{position:relative;width:min(100vw,177.777778dvh);height:min(100dvh,56.25vw);container-type:size;background:radial-gradient(ellipse at 50% 42%,#1c2921,#101715 75%)}
-header{position:absolute;inset:4% 4% auto;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.brand{font-size:clamp(16px,2cqw,28px);font-weight:700;color:#a3b09b}
+header{position:absolute;inset:4% 4% auto;display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:2}
+.brand{font-size:clamp(16px,2cqw,28px);font-weight:700;color:#a3b09b;flex:none}
 button,input{font:inherit}
 button{cursor:pointer;border:1px solid #ffffff18;border-radius:9px;background:#ffffff03;color:#b8c5ae;padding:8px 15px}
 button:hover{background:#ffffff12}
 button:focus-visible,input:focus-visible{outline:2px solid #d5eca5;outline-offset:4px}
-#full{height:40px;width:40px;padding:0;font-size:24px}
+#full{height:40px;width:40px;padding:0;font-size:24px;flex:none}
+.msgbox{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:6px}
+#msg{width:min(100%,440px);min-width:0;height:40px;padding:0 14px;border:1px solid #ffffff18;border-radius:9px;background:#ffffff03;color:#edf1e6;font-size:15px}
+#msg::placeholder{color:#7a8873}
+#msg:not(:focus):not(:hover):not(:placeholder-shown){opacity:.6}
+#clear{height:40px;width:40px;padding:0;font-size:18px;flex:none}
+#clear[hidden]{display:none}
+#label{position:absolute;left:5%;width:90%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-weight:700;line-height:1.22;word-break:keep-all;text-wrap:balance;color:#edf1e6}
+#label[hidden]{display:none}
+#labelText{display:block;max-width:100%}
 #timer{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);font-size:min(27cqw,48cqh);line-height:1;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
 #timer.long{font-size:min(23cqw,45cqh)}
 #timer.done{color:#d5eca5}
@@ -44,6 +53,8 @@ button{padding:5px 12px}
 #timer.long{font-size:22cqw}
 .controls{bottom:19%;gap:16px}
 #app:has(form:not([hidden])) #timer{font-size:25cqw;top:33%}
+header{gap:8px}
+#msg{font-size:14px;padding:0 10px}
 }
 </style>
 </head>
@@ -51,8 +62,13 @@ button{padding:5px 12px}
 <div id="app">
 <header>
 <span class="brand">still.</span>
+<div class="msgbox">
+<input id="msg" type="text" maxlength="80" autocomplete="off" placeholder="화면에 띄울 글씨 (비우면 타이머만)" aria-label="화면에 띄울 글씨">
+<button id="clear" type="button" aria-label="글씨 지우기" title="글씨 지우기" hidden>×</button>
+</div>
 <button id="full" aria-label="전체 화면" title="전체 화면">⛶</button>
 </header>
+<div id="label" hidden><span id="labelText"></span></div>
 <div id="timer" role="timer" aria-label="남은 시간 25분">25:00</div>
 <div class="controls">
 <div class="row">
@@ -80,8 +96,44 @@ button{padding:5px 12px}
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let initial=1500,remaining=1500,running=false,deadline=0,done=false,context;
+let initial=1500,remaining=1500,running=false,deadline=0,done=false,context,lastLen=0;
 
+/* 글씨가 있으면 위쪽 절반에 글씨, 아래쪽 절반에 타이머를 둡니다. 글씨가 없으면 원래 화면 그대로입니다. */
+function layout(){
+  const app=$("app"),L=$("label"),T=$("timer"),inner=$("labelText");
+  const text=$("msg").value.trim();
+  $("clear").hidden=!$("msg").value;
+  app.classList.toggle("has-label",!!text);
+  if(!text){
+    L.hidden=true;
+    T.style.top="";T.style.fontSize="";
+    return;
+  }
+  L.hidden=false;
+  inner.textContent=text;
+  const A=app.getBoundingClientRect();
+  if(!A.width||!A.height)return;
+  const headerBottom=document.querySelector("header").getBoundingClientRect().bottom-A.top;
+  const controlsTop=document.querySelector(".controls").getBoundingClientRect().top-A.top;
+  const pad=A.height*.03;
+  const top=headerBottom+pad;
+  const h=Math.max(60,controlsTop-pad-top);
+  const gap=h*.04,half=(h-gap)/2;
+  /* 타이머: 아래쪽 칸 높이와 화면 너비에 맞춥니다. */
+  T.style.fontSize="100px";
+  const ratio=T.offsetWidth/100||3;
+  const timerSize=Math.max(14,Math.min(half*1.05,A.width*.9/ratio));
+  T.style.fontSize=timerSize+"px";
+  T.style.top=(top+half+gap+half/2)+"px";
+  /* 글씨: 위쪽 칸에 들어가는 가장 큰 크기로 맞춥니다. 짧은 글씨는 숫자와 비슷한 높이까지 커집니다. */
+  L.style.top=top+"px";
+  L.style.height=half+"px";
+  const fits=s=>{L.style.fontSize=s+"px";return inner.scrollWidth<=L.clientWidth+1&&inner.offsetHeight<=L.clientHeight+1};
+  let lo=10,hi=Math.max(10,timerSize*.85);
+  if(fits(hi))return;
+  for(let i=0;i<16;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid}
+  L.style.fontSize=lo+"px";
+}
 function render(){
   const seconds=Math.max(0,Math.ceil(remaining));
   const value=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
@@ -92,6 +144,7 @@ function render(){
   $("start").textContent=running?"Ⅱ 일시정지":done?"▶ 다시 시작":remaining!==initial?"▶ 계속":"▶ 시작";
   document.title=running?value+" — Still":"Still — 타이머";
   document.querySelectorAll("[data-min]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.min)*60===initial));
+  if(value.length!==lastLen){lastLen=value.length;layout()}
 }
 function prepareAudio(){
   try{
@@ -190,18 +243,29 @@ $("form").onsubmit=e=>{
   $("form").hidden=true;
   $("custom").setAttribute("aria-expanded","false");
 };
+$("msg").addEventListener("input",layout);
+$("msg").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();$("msg").blur()}
+});
+$("clear").onclick=()=>{$("msg").value="";layout();$("msg").focus()};
 $("full").onclick=fullscreen;
 document.addEventListener("fullscreenchange",()=>{
   const label=document.fullscreenElement?"전체 화면 종료":"전체 화면";
   $("full").setAttribute("aria-label",label);
   $("full").title=label;
+  layout();
 });
 document.addEventListener("keydown",e=>{
-  if(e.target.closest("input,button,textarea,select,a,[contenteditable]")||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(e.target.closest("input,button,textarea,select,a,[contenteditable]")||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.isComposing)return;
   if(e.code==="Space"){e.preventDefault();toggle()}
   if(e.key.toLowerCase()==="f"){e.preventDefault();fullscreen()}
 });
 document.addEventListener("visibilitychange",tick);
+if(window.ResizeObserver){
+  const ro=new ResizeObserver(()=>layout());
+  ro.observe($("app"));
+  ro.observe(document.querySelector(".controls"));
+}else window.addEventListener("resize",layout);
 setInterval(tick,200);
 render();
 </script>
