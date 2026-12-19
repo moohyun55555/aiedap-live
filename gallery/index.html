@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIEDAP 교류 간담회 발표</title>
-<meta name="claude:search" content="교류 간담회 사례를 작은 미술관처럼 꾸민 발표 페이지입니다. 방향키로 전시실을 넘기며 발표하고, 참여자는 QR로 들어와 한 줄 수업 카드와 방명록 의견을 남기면 화면 벽에 액자와 포스트잇처럼 실시간으로 걸리고, 누르면 크게 볼 수 있습니다. 보라색 붓 터치 제목, 파스텔 액자, 가랜드 장식이 있는 갤러리 워크 콘셉트입니다. 실시간 게시판, 슬라이드 덱, 갤러리 월이라고도 부릅니다.">
+<meta name="claude:search" content="교류 간담회 사례를 나누는 발표 페이지입니다. 방향키로 넘기며 발표하고, 참여자가 QR로 들어와 한 줄 수업 카드와 바라는 점을 쓰면 발표 화면에 액자와 포스트잇처럼 바로 나타나고, 누르면 크게 볼 수 있습니다. 보라색 붓 터치 제목, 파스텔 액자, 가랜드 장식이 있는 갤러리 워크 콘셉트입니다. 실시간 게시판, 슬라이드 덱, 갤러리 월이라고도 부릅니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 갤러리 워크 콘셉트: 따뜻한 흰 벽, 보라 붓 터치, 파스텔 액자 */
@@ -43,14 +43,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <main id="deck">
 
-<!-- 입구 · 표지 -->
+<!-- 처음 · 표지 -->
 <section class="slide cover" data-sec="0">
 <style>
 .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw}
 .cover h1{font-size:clamp(36px,4.6vw,98px);margin:.5em 0 .4em;line-height:1.18}
 .cover .lead{font-size:1.2em;color:var(--mute);margin:0 0 1.5em}
 .guide{display:grid;gap:.55em}
-.guide div{display:grid;grid-template-columns:.8em 6.2em minmax(0,1fr) auto;align-items:center;gap:.8em;background:var(--card);border-radius:.9em;padding:.65em 1em;box-shadow:var(--sh)}
+.guide div{display:grid;grid-template-columns:.8em 2.6em minmax(0,1fr) auto;align-items:center;gap:.8em;background:var(--card);border-radius:.9em;padding:.65em 1em;box-shadow:var(--sh)}
 .guide i{width:.8em;height:.8em;border-radius:50%;background:var(--c)}
 .guide b{color:var(--vio)}
 .guide span:last-child{color:var(--mute);font-weight:600}
@@ -60,17 +60,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.cover{grid-template-columns:1fr;overflow-y:auto}.hall{max-height:38vh}}
 </style>
 <div>
- <span class="kicker">AIEDAP 호남권역 교류 및 간담회 사례 나눔</span>
- <h1>전북에서 호남으로,<br><span class="hl">나눔을 잇다</span></h1>
- <p class="lead">20분짜리 작은 미술관에 오신 것을 환영합니다.</p>
+ <span class="kicker">AIEDAP 호남권역 교류 및 간담회</span>
+ <h1>전북권 교류 간담회<br><span class="hl">사례 나눔</span></h1>
+ <p class="lead">오늘 20분 동안 나눌 이야기</p>
  <div class="guide" aria-label="관람 안내">
-  <div style="--c:var(--t-pnk)"><i></i><b>제1전시실</b><span>10월, 전북권 교류 간담회</span><span>4분</span></div>
-  <div style="--c:var(--t-yel)"><i></i><b>제2전시실</b><span>우리 교실에서 통한 AI 융합수업</span><span>9분</span></div>
-  <div style="--c:var(--t-blu)"><i></i><b>방명록</b><span>AIEDAP에게 바란다!</span><span>5분</span></div>
+  <div style="--c:var(--t-pnk)"><i></i><b>1부</b><span>여는 이야기: 10월 전북권 교류 간담회</span><span>4분</span></div>
+  <div style="--c:var(--t-yel)"><i></i><b>2부</b><span>우리 교실에서 통한 AI 융합수업</span><span>9분</span></div>
+  <div style="--c:var(--t-blu)"><i></i><b>3부</b><span>AIEDAP에게 바란다!</span><span>5분</span></div>
  </div>
  <p class="who">유등초등학교 조무현</p>
 </div>
-<svg class="hall" viewBox="0 0 640 500" role="img" aria-label="파스텔 색 종이 오리기 작품 세 점이 걸린 전시실과 관람 줄">
+<svg class="hall" viewBox="0 0 640 500" role="img" aria-label="파스텔 색종이 그림 세 점이 걸린 벽과 관람 줄">
  <rect class="w" x="0" y="0" width="640" height="500" rx="32"/>
  <g opacity=".95"><rect class="k" x="62" y="102" width="156" height="200" rx="6"/><rect x="70" y="110" width="140" height="184" rx="3" fill="#f6b8ce"/>
   <path d="M140 132c10 26 32 22 26 44 24 4 14 26-8 22 8 24-16 34-24 14-18 16-34-4-18-18-20-6-16-30 6-24-8-20 10-26 18-38z" fill="#f29b7d"/><circle cx="96" cy="262" r="6" fill="#fff"/><circle cx="182" cy="250" r="4" fill="#fff"/><circle cx="110" cy="140" r="5" fill="#fff"/></g>
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </svg>
 </section>
 
-<!-- 제1전시실 · 간담회 한눈에 -->
+<!-- 1부 · 간담회 한눈에 -->
 <section class="slide" data-sec="1">
 <style>
 .plaques{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,40px);margin:auto 0}
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .plaque span{color:var(--mute)}
 @media(max-width:860px){.plaques{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<header class="room"><span class="no">제1전시실</span><h2>10월, 전북권 교류 간담회</h2><p>여는 이야기 · 그날을 한눈에</p></header>
+<header class="room"><span class="no">1부</span><h2>10월, 전북권 교류 간담회</h2><p>여는 이야기</p></header>
 <div class="plaques">
  <div class="plaque"><i style="--c:var(--t-pnk)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><small>언제</small><strong><span class="fill">10월 ○○일</span></strong><span class="fill">○요일 오후 ○시</span></div>
  <div class="plaque"><i style="--c:var(--t-yel)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><small>어디서</small><strong><span class="fill">○○○○</span></strong><span class="fill">전주</span></div>
@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 </section>
 
-<!-- 제1전시실 · 그날의 장면 -->
+<!-- 1부 · 간담회 모습 -->
 <section class="slide" data-sec="1">
 <style>
 .photos{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,52px);padding-top:.4em}
@@ -120,14 +120,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .photo figcaption{margin:.75em 0 0 .3em;font-weight:600;color:var(--mute)}
 @media(max-width:860px){.photos{grid-template-columns:1fr;overflow-y:auto}.photo .mat{min-height:40vh}}
 </style>
-<header class="room"><span class="no">제1전시실</span><h2>그날의 장면</h2></header>
+<header class="room"><span class="no">1부</span><h2>간담회 모습</h2></header>
 <div class="photos">
- <figure class="art photo"><div class="mat"><div class="ph"><img src="img/photo1.jpg" alt="식탁에 둘러앉아 웃으며 이야기하는 선생님들"><span>사진 1</span></div></div><figcaption>웃음이 끊이지 않던 대화</figcaption></figure>
- <figure class="art photo"><div class="mat"><div class="ph"><img src="img/photo2.jpg" alt="긴 식탁에 둘러앉아 이야기를 나누는 선생님들"><span>사진 2</span></div></div><figcaption>한 식탁에 둘러앉아 나눈 이야기</figcaption></figure>
+ <figure class="art photo"><div class="mat"><div class="ph"><img src="img/photo1.jpg" alt="식탁에 둘러앉아 웃으며 이야기하는 선생님들"><span>사진 1</span></div></div></figure>
+ <figure class="art photo"><div class="mat"><div class="ph"><img src="img/photo2.jpg" alt="긴 식탁에 둘러앉아 이야기를 나누는 선생님들"><span>사진 2</span></div></div></figure>
 </div>
 </section>
 
-<!-- 제1전시실 · 좋았던 점 -->
+<!-- 1부 · 좋았던 점 -->
 <section class="slide" data-sec="1" data-steps="3">
 <style>
 .goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,64px);margin:auto 0;align-items:start;position:relative}
@@ -140,24 +140,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .step.on{opacity:1;transform:none}
 @media(max-width:860px){.goods{grid-template-columns:1fr;overflow-y:auto}}
 </style>
-<header class="room"><span class="no">제1전시실</span><h2>그날, 무엇이 좋았나</h2><p>세 점의 작품으로 돌아보기</p></header>
+<header class="room"><span class="no">1부</span><h2>간담회에서 좋았던 점</h2></header>
 <div class="goods">
  <div class="good step" data-step="1">
   <div class="disc" style="--c:var(--t-lav)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="22" fill="#fff"/><path d="M41 66h18v8H41zM43 78h14v6H43z" fill="#28223f"/><path d="M50 4v10M14 40h10M76 40h10M24 14l7 7M76 14l-7 7" stroke="#5a34e6" stroke-width="5" stroke-linecap="round"/><path d="M44 46c2-6 10-6 12 0" stroke="#5a34e6" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
-  <h3>아이디어 공유</h3><p>혼자서는 떠올리지 못한 활용법을 서로에게서 얻었어요.</p>
+  <h3>아이디어 공유</h3><p>수업과 업무에 쓰는 AI 도구를 서로 소개했어요.</p>
  </div>
  <div class="good step" data-step="2">
   <div class="disc" style="--c:var(--t-yel)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="16" width="80" height="54" rx="4" fill="#fff"/><path d="M20 30h34M20 41h48M20 52h26" stroke="#5a34e6" stroke-width="5" stroke-linecap="round"/><path d="M46 70v12M32 86h36" stroke="#28223f" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="54" r="7" fill="#f29b7d"/></svg></div>
-  <h3>수업 사례 나눔</h3><p>실제 교실 이야기라 내일 바로 해 볼 수 있었어요.</p>
+  <h3>수업 사례 나눔</h3><p>실제로 해 본 수업 이야기를 들을 수 있었어요.</p>
  </div>
  <div class="good step" data-step="3">
   <div class="disc" style="--c:var(--t-blu)"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="38" cy="36" r="13" fill="#fff"/><path d="M14 82c0-15 11-26 24-26s24 11 24 26z" fill="#fff"/><circle cx="66" cy="40" r="12" fill="#5a34e6"/><path d="M44 84c0-14 10-24 22-24s22 10 22 24z" fill="#5a34e6"/></svg></div>
-  <h3>사람이 남음</h3><p>끝나고도 연락하는 동료가 생겼어요.</p>
+  <h3>동료와의 연결</h3><p>끝나고도 서로 연락하며 지내요.</p>
  </div>
 </div>
 </section>
 
-<!-- 제1전시실 · 넘어가는 말 -->
+<!-- 1부 · 넘어가는 말 -->
 <section class="slide bridge" data-sec="1">
 <style>
 .bridge{justify-content:center}
@@ -167,12 +167,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cut{position:absolute;right:4vw;bottom:2vh;width:min(36vw,560px);height:auto;opacity:.95}
 @media(max-width:860px){.cut{opacity:.35}}
 </style>
-<blockquote>그날처럼, 오늘도<br><span class="hl">수업 하나를</span> 같이<br>들여다볼까요?</blockquote>
-<span class="way">제2전시실 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<blockquote>간담회에서 나눈<br><span class="hl">수업을 함께</span><br>보겠습니다</blockquote>
+<span class="way">2부: 수업 나눔 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <svg class="cut" viewBox="0 0 400 320" aria-hidden="true"><rect x="190" y="20" width="180" height="230" rx="10" fill="#f7d86c"/><path d="M250 80c14 34 42 30 35 58 32 5 18 34-10 28 10 32-21 44-31 18-24 21-44-5-24-23-27-8-21-39 8-31-10-27 13-34 22-50z" fill="#f29b7d"/><circle cx="110" cy="200" r="78" fill="#abc2f1"/><path d="M80 170c20-10 40-6 56 12" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M40 60c8 20 24 18 20 34 18 3 10 20-6 16 6 18-12 25-18 10-14 12-25-3-14-13-15-4-12-22 4-18-6-15 8-20 14-29z" fill="#cfc2f8"/></svg>
 </section>
 
-<!-- 제2전시실 · 예시 카드 -->
+<!-- 2부 · 예시 카드 -->
 <section class="slide" data-sec="2">
 <style>
 .exs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,48px);align-items:start;font-size:.92em;padding-top:.3em}
@@ -190,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ex .who span{color:var(--mute)}
 @media(max-width:860px){.exs{grid-template-columns:1fr;overflow-y:auto}}
 </style>
-<header class="room"><span class="no">제2전시실</span><h2>우리 교실에서 통한 AI 융합수업</h2><p>같이 들여다보고 나누기 · 간담회에서 나눈 수업</p></header>
+<header class="room"><span class="no">2부</span><h2>우리 교실에서 통한 AI 융합수업</h2><p>같이 들여다보고 나누기</p></header>
 <div class="exs">
  <figure class="art ex" data-type="ex" tabindex="0"><div class="mat">
    <div class="meta"><span>6학년</span><span>사회</span></div>
@@ -225,7 +225,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 </section>
 
-<!-- 제2전시실 · 한 줄 카드 쓰기 -->
+<!-- 2부 · 한 줄 카드 쓰기 -->
 <section class="slide" data-sec="2">
 <style>
 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(15em,24%) minmax(0,1fr);gap:clamp(16px,2.6vw,52px)}
@@ -248,10 +248,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gempty{position:absolute;inset:3.5em 0 0;display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:1.3em;pointer-events:none}
 @media(max-width:860px){.split{grid-template-columns:1fr;overflow-y:auto}.wallwrap{min-height:60vh}}
 </style>
-<header class="room"><span class="no">제2전시실</span><h2>한 줄 수업 카드</h2></header>
+<header class="room"><span class="no">2부</span><h2>한 줄 수업 카드 쓰기</h2></header>
 <div class="split">
  <aside class="qrbox">
-  <h2>휴대폰으로<br>카드를 걸어 주세요</h2>
+  <h2>QR을 찍고<br>써 주세요</h2>
   <div class="qr">QR 준비 중</div>
   <p class="short"></p>
   <p class="hint"><span class="hl">해보고 싶은 수업이나</span><br><span class="hl">망한 수업도 좋아요.</span></p>
@@ -259,31 +259,31 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="timer" id="timer" type="button">2:00 타이머</button>
  </aside>
  <div class="wallwrap">
-  <div class="wallhead"><b>지금 <span class="ncard">0</span>점 전시 중</b><span>작품을 누르면 크게 볼 수 있어요</span></div>
+  <div class="wallhead"><b>지금까지 <span class="ncard">0</span>장</b><span>카드를 누르면 크게 보여요</span></div>
   <div class="fit gallery" id="g1"></div>
-  <p class="gempty">첫 작품을 기다리는 중…</p>
+  <p class="gempty">아직 올라온 카드가 없어요</p>
  </div>
 </div>
 </section>
 
-<!-- 제2전시실 · 같이 들여다보기 -->
+<!-- 2부 · 같이 들여다보기 -->
 <section class="slide" data-sec="2">
-<header class="room"><span class="no">제2전시실</span><h2>같이 들여다보기</h2></header>
+<header class="room"><span class="no">2부</span><h2>같이 들여다보기</h2></header>
 <div class="wallwrap" style="flex:1">
- <div class="wallhead"><b><span class="ncard">0</span>점의 수업</b><span>작품을 누르면 크게 볼 수 있어요</span><button id="rand" type="button">한 점 뽑기</button></div>
+ <div class="wallhead"><b>카드 <span class="ncard">0</span>장</b><span>카드를 누르면 크게 보여요</span><button id="rand" type="button">무작위로 하나 보기</button></div>
  <div class="fit gallery" id="g2"></div>
- <p class="gempty">아직 걸린 작품이 없어요</p>
+ <p class="gempty">아직 올라온 카드가 없어요</p>
 </div>
 </section>
 
-<!-- 제2전시실 · 넘어가는 말 -->
+<!-- 2부 · 넘어가는 말 -->
 <section class="slide bridge" data-sec="2">
-<blockquote>이렇게 나눌 자리,<br>앞으로 더 있으면<br><span class="hl">좋겠죠?</span></blockquote>
-<span class="way">방명록 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<blockquote>이런 자리가 더 있으려면<br><span class="hl">무엇이 필요할까요?</span></blockquote>
+<span class="way">3부: AIEDAP에게 바란다 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <svg class="cut" viewBox="0 0 400 320" aria-hidden="true"><rect x="40" y="40" width="150" height="190" rx="10" fill="#f6b8ce"/><circle cx="115" cy="120" r="40" fill="#fff" opacity=".85"/><rect x="215" y="70" width="150" height="190" rx="10" fill="#cfc2f8"/><path d="M290 110c12 28 36 25 30 49 27 4 15 29-9 24 9 27-18 37-27 15-20 18-38-4-20-19-23-7-18-33 6-26-8-23 12-29 20-43z" fill="#5a34e6"/><path d="M60 270h300" stroke="#e0566a" stroke-width="6" stroke-linecap="round"/></svg>
 </section>
 
-<!-- 방명록 · AIEDAP에게 바란다 -->
+<!-- 3부 · AIEDAP에게 바란다 -->
 <section class="slide" data-sec="3">
 <style>
 .split.book{grid-template-columns:minmax(13em,19%) minmax(0,1fr)}
@@ -298,13 +298,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .total{margin:0;font-weight:800;font-size:1.2em}
 @media(max-width:860px){.split.book{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr));min-height:70vh}}
 </style>
-<header class="room"><span class="no">방명록</span><h2>AIEDAP에게 바란다!</h2><p>연수, 간담회, 레벨 시스템… 무엇이든 한두 줄로 남겨 주세요</p></header>
+<header class="room"><span class="no">3부</span><h2>AIEDAP에게 바란다!</h2><p>연수, 간담회, 레벨 시스템 등 운영에 바라는 점을 적어 주세요</p></header>
 <div class="split book">
  <aside class="qrbox">
   <div class="qr">QR 준비 중</div>
   <p class="short"></p>
-  <p class="booknote">이름 없이 올라가요.<br>휴대폰 화면 위쪽 <b>[방명록]</b> 탭에서 쓰면 돼요.</p>
-  <p class="total">모두 <span class="nwish">0</span>개</p>
+  <p class="booknote">이름은 남지 않아요.<br>휴대폰 화면 위쪽에서 <b>[AIEDAP에게 바란다]</b>를 누르고 써 주세요.</p>
+  <p class="total">의견 <span class="nwish">0</span>개</p>
  </aside>
  <div class="cols">
   <section class="col" style="--c:var(--t-yel)"><header><h3>연수</h3><span class="ncount" data-cat="train">0</span></header><div class="fit notes" data-cat="train"></div></section>
@@ -315,7 +315,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 </section>
 
-<!-- 출구 -->
+<!-- 마무리 -->
 <section class="slide exit" data-sec="4">
 <style>
 .exit{justify-content:center}
@@ -326,11 +326,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tally b{font-size:clamp(40px,4.4vw,92px);line-height:1;color:var(--vio);font-weight:800}
 .tally span{color:var(--mute);margin-top:.35em;font-weight:600}
 </style>
-<span class="kicker">오늘의 전시를 마치며</span>
 <h2><span class="hl">고맙습니다</span></h2>
 <div class="tally">
- <div><b class="ncard">0</b><span>점의 수업 카드</span></div>
- <div><b class="nwish">0</b><span>개의 방명록</span></div>
+ <div><b><span class="ncard">0</span>장</b><span>수업 카드</span></div>
+ <div><b><span class="nwish">0</span>개</b><span>AIEDAP에게 바란 점</span></div>
 </div>
 <p class="who">유등초등학교 조무현</p>
 <svg class="cut" viewBox="0 0 400 320" aria-hidden="true"><circle cx="300" cy="120" r="80" fill="#f7d86c"/><path d="M150 150c16 38 48 34 40 66 36 6 20 38-12 32 12 36-24 50-36 20-28 24-50-6-28-26-30-8-24-44 10-36-12-30 14-38 26-56z" fill="#abc2f1"/><rect x="250" y="210" width="110" height="80" rx="10" fill="#f6b8ce"/></svg>
@@ -338,7 +337,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 </main>
 
-<!-- 작품 공통 모양 -->
+<!-- 카드 공통 모양 -->
 <style>
 .fit{--s:1;flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--s)*var(--w,250px)),1fr));gap:calc(var(--s)*1.2em) calc(var(--s)*1em);align-content:start;padding:calc(var(--s)*.9em) .3em .6em;font-size:calc(var(--s)*1em)}
 .fit.over{overflow-y:auto}
@@ -375,13 +374,13 @@ body.admin .art:hover .hide,body.admin .art:focus-within .hide{display:block}
 #lb .ask{margin:.3em 0 0;font-weight:800;font-size:clamp(22px,2.4vw,46px);min-height:1.2em;letter-spacing:-.02em}
 #lb .nav{display:flex;gap:.8em;margin-top:.6em}
 </style>
-<div id="lb" hidden role="dialog" aria-modal="true" aria-label="작품 크게 보기">
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="크게 보기">
  <div class="bar"><span class="pos"></span><button class="x" type="button">닫기</button></div>
  <div class="stage"></div>
- <div style="display:grid;justify-items:center"><p class="ask"></p><div class="nav"><button type="button" class="pv">이전 작품</button><button type="button" class="nx">다음 작품</button></div></div>
+ <div style="display:grid;justify-items:center"><p class="ask"></p><div class="nav"><button type="button" class="pv">이전</button><button type="button" class="nx">다음</button></div></div>
 </div>
 
-<!-- 관람 동선 -->
+<!-- 발표 순서 메뉴 -->
 <style>
 #floor{position:fixed;left:50%;bottom:clamp(10px,1.6vh,18px);transform:translateX(-50%);max-width:calc(100vw - 24px);background:var(--card);border-radius:999px;box-shadow:0 .6em 1.8em -.8em rgb(60 40 130/.4);display:flex;align-items:center;gap:.35em;padding:.4em .5em;z-index:10;font-size:clamp(13px,.95vw,18px)}
 .rooms{list-style:none;margin:0;padding:0 .4em;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
@@ -396,14 +395,14 @@ body.admin .art:hover .hide,body.admin .art:focus-within .hide{display:block}
 #chip{position:fixed;top:12px;right:14px;z-index:12;background:var(--vio);color:var(--on-vio);font-weight:700;font-size:13px;padding:.4em 1em;border-radius:999px;border:0;max-width:calc(100vw - 28px)}
 @media(max-width:700px){#pg{display:none}.rooms button{padding:.35em .7em}}
 </style>
-<nav id="floor" aria-label="관람 동선">
+<nav id="floor" aria-label="발표 순서">
  <button class="nb" id="prev" type="button" aria-label="이전">‹</button>
  <ol class="rooms">
-  <li><button type="button" data-go="0">입구</button></li>
-  <li><button type="button" data-go="1">제1전시실</button></li>
-  <li><button type="button" data-go="2">제2전시실</button></li>
-  <li><button type="button" data-go="3">방명록</button></li>
-  <li><button type="button" data-go="4">출구</button></li>
+  <li><button type="button" data-go="0">처음</button></li>
+  <li><button type="button" data-go="1">여는 이야기</button></li>
+  <li><button type="button" data-go="2">수업 나눔</button></li>
+  <li><button type="button" data-go="3">AIEDAP에게 바란다</button></li>
+  <li><button type="button" data-go="4">마무리</button></li>
  </ol>
  <span id="pg">1 / 11</span>
  <button class="nb" id="next" type="button" aria-label="다음">›</button>
@@ -434,23 +433,23 @@ body.admin .art:hover .hide,body.admin .art:focus-within .hide{display:block}
    <h4>발표자 로그인</h4>
    <button type="button" class="pri" id="p-go">Google 계정으로 로그인</button>
    <p class="msg" id="p-msg"></p>
-   <p class="tip">발표자 Google 계정으로 로그인하면 작품 숨기기, 엑셀 받기, 휴대폰 탭 자동 전환이 켜져요. 보기만 할 때는 로그인하지 않아도 돼요.</p>
+   <p class="tip">발표자 Google 계정으로 로그인하면 카드 숨기기, 엑셀로 받기, 휴대폰 화면 자동 전환을 쓸 수 있어요. 발표만 할 때는 로그인하지 않아도 돼요.</p>
   </section>
   <section id="p-admin" hidden>
-   <h4>전시 관리</h4>
-   <p class="tip">작품에 마우스를 올리면 빨간 × 버튼으로 숨길 수 있어요. 방명록으로 넘어가면 참여자 휴대폰도 [방명록] 탭으로 바뀌어요.</p>
+   <h4>관리</h4>
+   <p class="tip">카드에 마우스를 올리면 빨간 × 버튼으로 숨길 수 있어요. 3부로 넘어가면 참여자 휴대폰 화면도 [AIEDAP에게 바란다]로 바뀌어요.</p>
    <button type="button" id="p-unc">숨긴 수업 카드 되돌리기 (<span id="hid-c">0</span>)</button>
-   <button type="button" id="p-unw">숨긴 방명록 되돌리기 (<span id="hid-w">0</span>)</button>
+   <button type="button" id="p-unw">숨긴 의견 되돌리기 (<span id="hid-w">0</span>)</button>
    <button type="button" id="p-xc">수업 카드 엑셀로 받기</button>
-   <button type="button" id="p-xw">방명록 엑셀로 받기</button>
-   <button type="button" class="dan" id="p-clear">전시 모두 비우기</button>
+   <button type="button" id="p-xw">의견 엑셀로 받기</button>
+   <button type="button" class="dan" id="p-clear">카드와 의견 모두 지우기</button>
    <button type="button" id="p-out">로그아웃</button>
   </section>
   <section id="p-demo" hidden>
    <h4>체험 모드</h4>
-   <p class="tip">미리보기 화면이라 이 브라우저 안에서만 저장돼요. 실제 발표 주소에서는 Firebase에 바로 저장돼요.</p>
-   <button type="button" id="p-sc">샘플 수업 카드 20점 걸기</button>
-   <button type="button" id="p-sw">샘플 방명록 12개 남기기</button>
+   <p class="tip">미리보기 화면이라 이 브라우저에만 저장돼요. 실제 발표 주소에서는 Firebase에 저장돼요.</p>
+   <button type="button" id="p-sc">예시 카드 20장 넣기</button>
+   <button type="button" id="p-sw">예시 의견 12개 넣기</button>
    <a id="p-open" href="#write" target="_blank" rel="noopener">휴대폰 화면 새 탭으로 열기</a>
   </section>
   <p class="tip">주황 점선 글자는 채워 넣을 자리예요. 단축키: ← → 넘기기, F 전체 화면, Esc 닫기</p>
@@ -499,10 +498,10 @@ body[data-mode=write] #deck,body[data-mode=write] #floor,body[data-mode=write] #
 #done button{border:2px solid var(--vio);color:var(--vio);background:none;border-radius:999px;min-height:50px;padding:0 1.6em;font-weight:800}
 </style>
 <div id="m" hidden>
- <header class="mhead"><span class="kicker">AIEDAP 호남 교류전</span><h1>오늘의 전시에 참여하기</h1><p>쓰신 내용은 발표 화면에 바로 걸려요.</p></header>
+ <header class="mhead"><span class="kicker">AIEDAP 호남권역 교류 간담회</span><h1>수업 카드·의견 쓰기</h1><p>쓴 내용은 발표 화면에 바로 나와요.</p></header>
  <div class="tabs" role="tablist">
   <button role="tab" type="button" id="tab-card" data-tab="card" aria-selected="true">수업 카드</button>
-  <button role="tab" type="button" id="tab-wish" data-tab="wish" aria-selected="false">방명록<br><small>AIEDAP에게 바란다</small></button>
+  <button role="tab" type="button" id="tab-wish" data-tab="wish" aria-selected="false">AIEDAP에게 바란다</button>
  </div>
  <form id="f-card" novalidate>
   <p class="mhint"><span class="hl">해보고 싶은 수업이나 망한 수업도 좋아요.</span></p>
@@ -514,25 +513,25 @@ body[data-mode=write] #deck,body[data-mode=write] #floor,body[data-mode=write] #
   <label class="fld" for="c-grade">학년·과목<input id="c-grade" maxlength="20" placeholder="예) 6학년 사회" autocomplete="off"></label>
   <label class="fld" for="c-tools">사용한 도구<input id="c-tools" maxlength="40" placeholder="예) 제미나이, 노트북LM" autocomplete="off"></label>
   <label class="fld" for="c-intro">한 줄 수업 소개 또는 꿀팁<textarea id="c-intro" maxlength="80" rows="3" placeholder="예) 학생들이 직접 AI 챗봇을 설계해 봤어요"></textarea><span class="cnt" data-for="c-intro">0/80</span></label>
-  <label class="fld" for="c-name">이름 <small>선택 · 쓰시면 발표 때 불러 드릴 수 있어요</small><input id="c-name" maxlength="12" placeholder="비워 두면 이름 없이 걸려요" autocomplete="off"></label>
-  <button class="go" type="submit">전시장에 걸기</button>
+  <label class="fld" for="c-name">이름 <small>(선택) 적어 주시면 발표 때 여쭤볼게요</small><input id="c-name" maxlength="12" placeholder="비워 두면 이름 없이 올라가요" autocomplete="off"></label>
+  <button class="go" type="submit">올리기</button>
   <p class="err" role="alert"></p>
  </form>
  <form id="f-wish" novalidate hidden>
-  <p class="mhint soft">연수, 간담회, 레벨 시스템… 무엇이든 한두 줄로 남겨 주세요. 이름 없이 올라가요.</p>
+  <p class="mhint soft">연수, 간담회, 레벨 시스템 등 바라는 점을 한두 줄로 적어 주세요. 이름은 남지 않아요.</p>
   <fieldset class="chips"><legend>어느 분야인가요?</legend>
    <input type="radio" name="cat" id="w-train" value="train" checked><label for="w-train">연수</label>
    <input type="radio" name="cat" id="w-meet" value="meet"><label for="w-meet">간담회·교류</label>
    <input type="radio" name="cat" id="w-level" value="level"><label for="w-level">레벨 시스템</label>
    <input type="radio" name="cat" id="w-etc" value="etc"><label for="w-etc">기타 운영</label>
   </fieldset>
-  <label class="fld" for="w-text">AIEDAP에게 바란다<textarea id="w-text" maxlength="150" rows="4" placeholder="예) 연수 자료를 미리 받아 볼 수 있으면 좋겠어요"></textarea><span class="cnt" data-for="w-text">0/150</span></label>
-  <button class="go" type="submit">방명록에 남기기</button>
+  <label class="fld" for="w-text">바라는 점<textarea id="w-text" maxlength="150" rows="4" placeholder="예) 연수 자료를 미리 받아 볼 수 있으면 좋겠어요"></textarea><span class="cnt" data-for="w-text">0/150</span></label>
+  <button class="go" type="submit">올리기</button>
   <p class="err" role="alert"></p>
  </form>
  <div id="done" hidden>
-  <div class="mat"><h2 id="done-t">전시장에 걸렸어요!</h2></div>
-  <p>발표 화면을 확인해 보세요.</p>
+  <div class="mat"><h2 id="done-t">발표 화면에 올라갔어요</h2></div>
+  <p>앞쪽 화면에서 확인해 보세요.</p>
   <button type="button" id="again">하나 더 쓰기</button>
  </div>
 </div>
@@ -556,7 +555,7 @@ const CONFIG = {
 };
 /* ─────────────────────── */
 
-const KIND = { done: "완성작 · 해 본 수업", want: "구상작 · 해 보고 싶은 수업", fail: "실험작 · 망한 수업" };
+const KIND = { done: "해 본 수업", want: "해 보고 싶은 수업", fail: "망한 수업" };
 const CAT = { train: "연수", meet: "간담회·교류", level: "레벨 시스템", etc: "기타 운영" };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -611,7 +610,7 @@ async function fireStore() {
   return {
     demo: false,
     add(col, data) { return fs.addDoc(fs.collection(db, col), { ...data, createdAt: fs.serverTimestamp(), hidden: false }); },
-    on(col, f) { fs.onSnapshot(fs.query(fs.collection(db, col), fs.orderBy('createdAt')), s => f(list(s)), () => toast('전시 내용을 불러오지 못했어요. 연결을 확인해 주세요.')); },
+    on(col, f) { fs.onSnapshot(fs.query(fs.collection(db, col), fs.orderBy('createdAt')), s => f(list(s)), () => toast('카드와 의견을 불러오지 못했어요. 연결을 확인해 주세요.')); },
     onPart(f) { fs.onSnapshot(fs.doc(db, 'live', 'state'), s => f((s.data() || {}).part || 'card'), () => {}); },
     setPart(p) { return fs.setDoc(fs.doc(db, 'live', 'state'), { part: p }).catch(() => {}); },
     setHidden(col, id, h) { return fs.updateDoc(fs.doc(db, col, id), { hidden: h }); },
@@ -678,12 +677,12 @@ const deckRO = new ResizeObserver(() => { snap(); fitAll(); });
 deckRO.observe(deck);
 if (document.fonts) document.fonts.ready.then(fitAll);
 
-/* ───── 작품 만들기 ───── */
+/* ───── 카드 만들기 ───── */
 function cardEl(d) {
   const f = document.createElement('figure');
   f.className = 'art card k-' + (KIND[d.kind] ? d.kind : 'done');
   f.dataset.id = d.id; f.dataset.type = 'card'; f.tabIndex = 0;
-  f.innerHTML = '<div class="mat"><span class="kd"></span><p class="intro"></p><div class="meta"><b></b><span class="tl"></span><span class="nm"></span></div></div><button class="hide" type="button" aria-label="이 작품 숨기기">×</button>';
+  f.innerHTML = '<div class="mat"><span class="kd"></span><p class="intro"></p><div class="meta"><b></b><span class="tl"></span><span class="nm"></span></div></div><button class="hide" type="button" aria-label="이 카드 숨기기">×</button>';
   $('.kd', f).textContent = KIND[d.kind] || KIND.done;
   $('.intro', f).textContent = d.intro || '';
   $('b', f).textContent = d.grade || '';
@@ -767,7 +766,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('.art');
   if (a && !a.closest('#lb')) openLB(a);
 });
-$('#rand').onclick = () => { const l = $$('#g2 > .art'); if (l.length) openLB(l[Math.floor(Math.random() * l.length)]); else toast('아직 걸린 작품이 없어요'); };
+$('#rand').onclick = () => { const l = $$('#g2 > .art'); if (l.length) openLB(l[Math.floor(Math.random() * l.length)]); else toast('아직 올라온 카드가 없어요'); };
 
 /* ───── 키보드 ───── */
 addEventListener('keydown', e => {
@@ -795,7 +794,7 @@ $('#timer').onclick = () => {
   let left = 120; b.classList.remove('end'); b.classList.add('run');
   const tick = () => {
     b.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-    if (left-- <= 0) { clearInterval(tmr); tmr = null; b.textContent = '시간 끝!'; b.classList.remove('run'); b.classList.add('end'); }
+    if (left-- <= 0) { clearInterval(tmr); tmr = null; b.textContent = '시간이 다 됐어요'; b.classList.remove('run'); b.classList.add('end'); }
   };
   tick(); tmr = setInterval(tick, 1000);
 };
@@ -834,20 +833,20 @@ function setAdmin(ok, user) {
   if (admin) { lastPart = null; setCur(cur); }
 }
 $('#p-go').onclick = async () => {
-  const m = $('#p-msg'); m.textContent = '로그인 창을 여는 중…';
+  const m = $('#p-msg'); m.textContent = '로그인 창을 여는 중';
   try { await store.login(); m.textContent = ''; }
   catch (e) { m.textContent = e && e.code === 'auth/popup-blocked' ? '팝업이 막혔어요. 주소창에서 팝업을 허용해 주세요.' : '로그인하지 못했어요. 다시 눌러 주세요.'; }
 };
 $('#p-out').onclick = () => store.logout();
 $('#p-unc').onclick = () => store.unhideAll('cards').then(() => toast('숨긴 수업 카드를 되돌렸어요')).catch(() => toast('되돌리지 못했어요'));
-$('#p-unw').onclick = () => store.unhideAll('wishes').then(() => toast('숨긴 방명록을 되돌렸어요')).catch(() => toast('되돌리지 못했어요'));
+$('#p-unw').onclick = () => store.unhideAll('wishes').then(() => toast('숨긴 의견을 되돌렸어요')).catch(() => toast('되돌리지 못했어요'));
 let armed = false;
 $('#p-clear').onclick = async e => {
   const b = e.currentTarget;
-  if (!armed) { armed = true; b.textContent = '한 번 더 누르면 모두 지워져요'; setTimeout(() => { if (armed) { armed = false; b.textContent = '전시 모두 비우기'; } }, 4000); return; }
-  armed = false; b.textContent = '지우는 중…';
-  try { await store.clear(); toast('전시를 모두 비웠어요'); } catch (err) { toast('지우지 못했어요'); }
-  b.textContent = '전시 모두 비우기';
+  if (!armed) { armed = true; b.textContent = '한 번 더 누르면 모두 지워져요'; setTimeout(() => { if (armed) { armed = false; b.textContent = '카드와 의견 모두 지우기'; } }, 4000); return; }
+  armed = false; b.textContent = '지우는 중';
+  try { await store.clear(); toast('모두 지웠어요'); } catch (err) { toast('지우지 못했어요'); }
+  b.textContent = '카드와 의견 모두 지우기';
 };
 const when = t => new Date(t).toLocaleString('ko-KR');
 function csv(rows) { return '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'); }
@@ -856,7 +855,7 @@ function save(name, text) {
   catch (e) { toast('이 화면에서는 파일을 받을 수 없어요'); }
 }
 $('#p-xc').onclick = () => save('수업카드.csv', csv([['종류', '학년·과목', '사용한 도구', '한 줄 소개·꿀팁', '이름', '숨김', '시간'], ...cards.map(d => [KIND[d.kind] || '', d.grade, d.tools, d.intro, d.name, d.hidden ? '숨김' : '', when(d.t)])]));
-$('#p-xw').onclick = () => save('방명록.csv', csv([['분야', '의견', '숨김', '시간'], ...wishes.map(d => [CAT[d.cat] || '', d.text, d.hidden ? '숨김' : '', when(d.t)])]));
+$('#p-xw').onclick = () => save('AIEDAP에게_바란다.csv', csv([['분야', '바라는 점', '숨김', '시간'], ...wishes.map(d => [CAT[d.cat] || '', d.text, d.hidden ? '숨김' : '', when(d.t)])]));
 
 const SAMPLE_CARDS = [
   ['done', '5학년 국어', '제미나이', '토론 전에 AI에게 반대 의견을 먼저 물어보게 했어요', '김민정'],
@@ -886,8 +885,8 @@ const SAMPLE_WISHES = [
   ['level', '레벨 기준을 좀 더 구체적으로 알려 주세요'], ['level', '레벨이 오르면 어떤 활동이 열리는지 궁금해요'], ['level', '활동 실적 입력이 조금 번거로워요'],
   ['etc', '공유마당 검색이 더 쉬워지면 좋겠어요'], ['etc', '우수 수업 사례를 영상으로도 모아 주세요'], ['etc', '안내 공문이 조금 더 일찍 오면 좋겠어요']
 ].map(([cat, text]) => ({ cat, text }));
-$('#p-sc').onclick = () => { store.seed('cards', SAMPLE_CARDS); toast('샘플 수업 카드 20점을 걸었어요'); };
-$('#p-sw').onclick = () => { store.seed('wishes', SAMPLE_WISHES); toast('샘플 방명록 12개를 남겼어요'); };
+$('#p-sc').onclick = () => { store.seed('cards', SAMPLE_CARDS); toast('예시 카드 20장을 넣었어요'); };
+$('#p-sw').onclick = () => { store.seed('wishes', SAMPLE_WISHES); toast('예시 의견 12개를 넣었어요'); };
 
 /* ───── 휴대폰 입력 화면 ───── */
 let tab = 'card', partSeen = false;
@@ -904,17 +903,17 @@ function onPart(p) {
   if (!isWrite()) return;
   if (!partSeen) { partSeen = true; setTab(p); return; }
   if (p === tab) return;
-  if (dirty(tab)) toast(p === 'wish' ? '발표가 방명록으로 넘어갔어요. 다 쓰신 뒤 위의 [방명록] 탭을 눌러 주세요.' : '수업 카드 차례예요. 위의 [수업 카드] 탭을 눌러 주세요.');
-  else { setTab(p); toast(p === 'wish' ? '방명록이 열렸어요. 의견을 남겨 주세요!' : '수업 카드 차례예요.'); }
+  if (dirty(tab)) toast(p === 'wish' ? '발표가 3부로 넘어갔어요. 다 쓰신 뒤 위쪽 [AIEDAP에게 바란다]를 눌러 주세요.' : '발표가 수업 카드로 돌아갔어요. 위쪽 [수업 카드]를 눌러 주세요.');
+  else { setTab(p); toast(p === 'wish' ? '3부가 시작됐어요. 바라는 점을 적어 주세요.' : '수업 카드를 쓰는 시간이에요.'); }
 }
 function updCnt() { $$('.cnt').forEach(c => { const f = $('#' + c.dataset.for); c.textContent = `${f.value.length}/${f.maxLength}`; }); }
 $$('#c-intro,#w-text').forEach(f => f.addEventListener('input', updCnt));
 const withTimeout = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('slow')), 12000))]);
-function showDone(t) { $('#f-card').hidden = true; $('#f-wish').hidden = true; $('#done-t').textContent = t === 'card' ? '전시장에 걸렸어요!' : '방명록에 남겼어요!'; $('#done').hidden = false; }
+function showDone(t) { $('#f-card').hidden = true; $('#f-wish').hidden = true; $('#done-t').textContent = t === 'card' ? '발표 화면에 올라갔어요' : '의견이 올라갔어요'; $('#done').hidden = false; }
 $('#again').onclick = () => setTab(tab);
 async function submit(form, col, data, okMsg) {
   const err = $('.err', form), btn = $('.go', form), label = btn.textContent;
-  err.textContent = ''; btn.disabled = true; btn.textContent = '올리는 중…';
+  err.textContent = ''; btn.disabled = true; btn.textContent = '올리는 중';
   try { await withTimeout(store.add(col, data)); form.reset(); updCnt(); showDone(okMsg); }
   catch (x) { err.textContent = x && x.message === 'slow' ? '연결이 느려요. 발표 화면에 걸렸는지 확인한 뒤 다시 눌러 주세요.' : '올리지 못했어요. 잠시 후 다시 눌러 주세요.'; }
   btn.disabled = false; btn.textContent = label;
