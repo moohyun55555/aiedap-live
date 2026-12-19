@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIEDAP 교류 간담회 발표</title>
-<meta name="claude:search" content="교류 간담회 사례를 나누는 발표 페이지입니다. 방향키로 넘기며 발표하고, 참여자가 QR로 들어와 한 줄 수업 카드와 바라는 점을 쓰면 발표 화면에 액자와 포스트잇처럼 바로 나타나고, 누르면 크게 볼 수 있습니다. 보라색 붓 터치 제목, 파스텔 액자, 가랜드 장식이 있는 갤러리 워크 콘셉트입니다. 실시간 게시판, 슬라이드 덱, 갤러리 월이라고도 부릅니다.">
+<meta name="claude:search" content="교류 간담회 사례를 나누는 발표 페이지입니다. 방향키로 넘기며 발표하고, 참여자가 QR로 들어와 한 줄 수업 카드와 바라는 점을 쓰면 발표 화면에 액자와 포스트잇처럼 바로 나타나고, 누르면 크게 볼 수 있고, 모인 내용은 엑셀로 저장할 수 있습니다. 보라색 붓 터치 제목, 파스텔 액자, 가랜드 장식이 있는 갤러리 워크 콘셉트입니다. 실시간 게시판, 슬라이드 덱, 갤러리 월이라고도 부릅니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 갤러리 워크 콘셉트: 따뜻한 흰 벽, 보라 붓 터치, 파스텔 액자 */
@@ -100,10 +100,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="room"><span class="no">1부</span><h2>10월, 전북권 교류 간담회</h2><p>여는 이야기</p></header>
 <div class="plaques">
- <div class="plaque"><i style="--c:var(--t-pnk)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><small>언제</small><strong><span class="fill">10월 ○○일</span></strong><span class="fill">○요일 오후 ○시</span></div>
- <div class="plaque"><i style="--c:var(--t-yel)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><small>어디서</small><strong><span class="fill">○○○○</span></strong><span class="fill">전주</span></div>
- <div class="plaque"><i style="--c:var(--t-blu)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></i><small>누가</small><strong>전북권 마스터교원 <span class="fill">○○명</span></strong><span class="fill">초·중·고 선생님</span></div>
- <div class="plaque"><i style="--c:var(--t-lav)"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><small>무엇을</small><strong>아이디어 공유,<br>수업 사례 나눔</strong><span class="fill">주제별 대화</span></div>
+ <div class="plaque"><i style="--c:var(--t-pnk)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><small>언제</small><strong>10월 1일</strong><span>오후 6시</span></div>
+ <div class="plaque"><i style="--c:var(--t-yel)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><small>어디서</small><strong>전주 레스토랑</strong></div>
+ <div class="plaque"><i style="--c:var(--t-blu)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></i><small>누가</small><strong>마스터교원 5명</strong></div>
+ <div class="plaque"><i style="--c:var(--t-lav)"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></i><small>무엇을</small><strong>아이디어 공유,<br>수업 사례 나눔</strong></div>
 </div>
 </section>
 
@@ -183,9 +183,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ex dl{margin:0;display:grid;gap:.6em}
 .ex dt{font-size:.8em;font-weight:800;color:var(--vio)}
 .ex dd{margin:0}
-.flow{list-style:none;margin:.2em 0 0;padding:0;display:grid;gap:.3em;counter-reset:f}
-.flow li{display:grid;grid-template-columns:1.7em minmax(0,1fr);align-items:center;font-size:.93em;counter-increment:f}
-.flow li::before{content:counter(f);width:1.35em;height:1.35em;border-radius:50%;background:var(--tint);color:var(--note-ink);font-weight:800;font-size:.8em;display:grid;place-items:center}
 .ex .who{display:flex;gap:.5em;align-items:baseline;margin:.9em 0 0;padding-top:.7em;border-top:1px solid var(--line);font-size:.9em}
 .ex .who span{color:var(--mute)}
 @media(max-width:860px){.exs{grid-template-columns:1fr;overflow-y:auto}}
@@ -197,7 +194,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <h3>민주주의·미디어 단원</h3>
    <dl>
     <dt>사용한 AI 디지털 도구</dt><dd>MIZOU</dd>
-    <dt>수업 흐름</dt><dd><ol class="flow"><li>개념 탐구: 민주주의와 미디어</li><li>일반화하기</li><li>프롬프트 원리 배우기</li><li>전이: 미디어 판별 AI 챗봇 설계</li></ol></dd>
+    <dt>수업 한 줄 소개</dt><dd>개념기반탐구로 민주주의와 미디어를 배운 뒤, 학생들이 MIZOU로 미디어 판별 AI 챗봇을 직접 설계했어요.</dd>
     <dt>소감</dt><dd><span class="fill">한 줄 소감</span></dd>
    </dl>
    <p class="who"><b>조무현</b><span>유등초등학교 · 개념기반탐구학습</span></p>
@@ -207,7 +204,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <h3><span class="fill">○○ 단원</span></h3>
    <dl>
     <dt>사용한 AI 디지털 도구</dt><dd><span class="fill">도구 이름</span></dd>
-    <dt>수업 흐름</dt><dd><ol class="flow"><li><span class="fill">1단계</span></li><li><span class="fill">2단계</span></li><li><span class="fill">3단계</span></li></ol></dd>
+    <dt>수업 한 줄 소개</dt><dd><span class="fill">한 줄 소개</span></dd>
     <dt>소감</dt><dd><span class="fill">한 줄 소감</span></dd>
    </dl>
    <p class="who"><b class="fill">○○○ 선생님</b><span class="fill">○○학교</span></p>
@@ -217,7 +214,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <h3><span class="fill">○○ 단원</span></h3>
    <dl>
     <dt>사용한 AI 디지털 도구</dt><dd><span class="fill">도구 이름</span></dd>
-    <dt>수업 흐름</dt><dd><ol class="flow"><li><span class="fill">1단계</span></li><li><span class="fill">2단계</span></li><li><span class="fill">3단계</span></li></ol></dd>
+    <dt>수업 한 줄 소개</dt><dd><span class="fill">한 줄 소개</span></dd>
     <dt>소감</dt><dd><span class="fill">한 줄 소감</span></dd>
    </dl>
    <p class="who"><b class="fill">○○○ 선생님</b><span class="fill">○○학교</span></p>
@@ -320,13 +317,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .exit{justify-content:center}
 .exit .kicker{align-self:flex-start}
-.exit h2{font-size:clamp(44px,6.4vw,136px);margin:.3em 0 .45em}
-.tally{display:flex;gap:clamp(16px,2vw,40px);flex-wrap:wrap}
+.exit blockquote{margin:0 0 .5em;font-weight:800;font-size:clamp(34px,4.2vw,88px);line-height:1.32;letter-spacing:-.03em;max-width:13em;position:relative;z-index:1}
+.exit cite{display:block;font-style:normal;color:var(--mute);font-weight:700;font-size:1.25em;margin:0 0 1.6em;position:relative;z-index:1}
+.tally{display:flex;gap:clamp(16px,2vw,40px);flex-wrap:wrap;position:relative;z-index:1}
 .tally div{display:grid;background:var(--card);border-radius:1.2em;padding:1em 1.6em;box-shadow:var(--sh);min-width:11em}
-.tally b{font-size:clamp(40px,4.4vw,92px);line-height:1;color:var(--vio);font-weight:800}
+.tally b{font-size:clamp(30px,3vw,64px);line-height:1;color:var(--vio);font-weight:800}
 .tally span{color:var(--mute);margin-top:.35em;font-weight:600}
 </style>
-<h2><span class="hl">고맙습니다</span></h2>
+<blockquote>“세 사람이 길을 가면,<br>그중에 반드시<br><span class="hl">나의 스승이 있다.</span>”</blockquote>
+<cite>공자, 『논어』</cite>
 <div class="tally">
  <div><b><span class="ncard">0</span>장</b><span>수업 카드</span></div>
  <div><b><span class="nwish">0</span>개</b><span>AIEDAP에게 바란 점</span></div>
@@ -433,17 +432,20 @@ body.admin .art:hover .hide,body.admin .art:focus-within .hide{display:block}
    <h4>발표자 로그인</h4>
    <button type="button" class="pri" id="p-go">Google 계정으로 로그인</button>
    <p class="msg" id="p-msg"></p>
-   <p class="tip">발표자 Google 계정으로 로그인하면 카드 숨기기, 엑셀로 받기, 휴대폰 화면 자동 전환을 쓸 수 있어요. 발표만 할 때는 로그인하지 않아도 돼요.</p>
+   <p class="tip">발표자 Google 계정으로 로그인하면 카드 숨기기와 휴대폰 화면 자동 전환을 쓸 수 있어요. 발표와 엑셀 저장은 로그인하지 않아도 돼요.</p>
   </section>
   <section id="p-admin" hidden>
    <h4>관리</h4>
    <p class="tip">카드에 마우스를 올리면 빨간 × 버튼으로 숨길 수 있어요. 3부로 넘어가면 참여자 휴대폰 화면도 [AIEDAP에게 바란다]로 바뀌어요.</p>
    <button type="button" id="p-unc">숨긴 수업 카드 되돌리기 (<span id="hid-c">0</span>)</button>
    <button type="button" id="p-unw">숨긴 의견 되돌리기 (<span id="hid-w">0</span>)</button>
-   <button type="button" id="p-xc">수업 카드 엑셀로 받기</button>
-   <button type="button" id="p-xw">의견 엑셀로 받기</button>
    <button type="button" class="dan" id="p-clear">카드와 의견 모두 지우기</button>
    <button type="button" id="p-out">로그아웃</button>
+  </section>
+  <section id="p-save">
+   <h4>저장</h4>
+   <button type="button" class="pri" id="p-xlsx">엑셀로 저장</button>
+   <p class="tip">수업 카드와 AIEDAP에게 바란 점을 시트 두 개에 나눠 저장해요. 이름은 저장하지 않아요.</p>
   </section>
   <section id="p-demo" hidden>
    <h4>체험 모드</h4>
@@ -536,7 +538,7 @@ body[data-mode=write] #deck,body[data-mode=write] #floor,body[data-mode=write] #
  </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="lib/qrcode.js"></script>
 <script type="module">
 /* ───────── 설정 ───────── */
 const CONFIG = {
@@ -550,6 +552,8 @@ const CONFIG = {
   },
   // 발표자 Google 계정. Firestore 보안 규칙의 이메일과 같아야 합니다.
   presenterEmail: "moohyun55555@gmail.com",
+  // 실제 발표 주소. 미리보기 화면에서도 QR이 이 주소로 연결됩니다.
+  liveUrl: "https://moohyun55555.github.io/aiedap-live/gallery/",
   // QR 아래에 보여 줄 짧은 주소(선택). 비워 두면 실제 주소를 보여 줍니다.
   shortUrl: ""
 };
@@ -800,7 +804,7 @@ $('#timer').onclick = () => {
 };
 
 /* ───── QR ───── */
-function writeURL() { return location.href.split('#')[0] + '#write'; }
+function writeURL() { const here = location.href.split('#')[0]; return (/(^|\.)github\.io$/.test(location.hostname) ? here : CONFIG.liveUrl) + '#write'; }
 function drawQR() {
   const url = writeURL();
   $$('.qr').forEach(b => {
@@ -849,13 +853,31 @@ $('#p-clear').onclick = async e => {
   b.textContent = '카드와 의견 모두 지우기';
 };
 const when = t => new Date(t).toLocaleString('ko-KR');
-function csv(rows) { return '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'); }
-function save(name, text) {
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
-  catch (e) { toast('이 화면에서는 파일을 받을 수 없어요'); }
+let xlsxLib = null;
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return xlsxLib || (xlsxLib = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'lib/xlsx.mini.min.js'; sc.onload = () => ok(window.XLSX); sc.onerror = no; document.head.append(sc); }));
 }
-$('#p-xc').onclick = () => save('수업카드.csv', csv([['종류', '학년·과목', '사용한 도구', '한 줄 소개·꿀팁', '이름', '숨김', '시간'], ...cards.map(d => [KIND[d.kind] || '', d.grade, d.tools, d.intro, d.name, d.hidden ? '숨김' : '', when(d.t)])]));
-$('#p-xw').onclick = () => save('AIEDAP에게_바란다.csv', csv([['분야', '바라는 점', '숨김', '시간'], ...wishes.map(d => [CAT[d.cat] || '', d.text, d.hidden ? '숨김' : '', when(d.t)])]));
+function sheet(X, rows, widths) { const ws = X.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map(w => ({ wch: w })); return ws; }
+async function saveXlsx() {
+  const btn = $('#p-xlsx'), label = btn.textContent;
+  btn.disabled = true; btn.textContent = '저장하는 중';
+  try {
+    const X = await loadXlsx();
+    const byTime = l => [...l].sort((a, b) => a.t - b.t);
+    // 이름은 저장하지 않는다
+    const c = [['번호', '종류', '학년·과목', '사용한 도구', '한 줄 소개·꿀팁', '올린 시각', '숨김'], ...byTime(cards).map((d, i) => [i + 1, KIND[d.kind] || '', d.grade || '', d.tools || '', d.intro || '', when(d.t), d.hidden ? '숨김' : ''])];
+    const w = [['번호', '분야', '바라는 점', '올린 시각', '숨김'], ...byTime(wishes).map((d, i) => [i + 1, CAT[d.cat] || '', d.text || '', when(d.t), d.hidden ? '숨김' : ''])];
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, sheet(X, c, [6, 16, 14, 20, 50, 20, 6]), '수업 카드');
+    X.utils.book_append_sheet(wb, sheet(X, w, [6, 12, 60, 20, 6]), 'AIEDAP에게 바란다');
+    const t = new Date(), day = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+    X.writeFile(wb, `AIEDAP_교류간담회_${day}.xlsx`);
+    toast(`수업 카드 ${cards.length}장, 의견 ${wishes.length}개를 저장했어요`);
+  } catch (e) { toast('엑셀 파일을 만들지 못했어요. 실제 발표 주소에서 다시 눌러 주세요.'); }
+  btn.disabled = false; btn.textContent = label;
+}
+$('#p-xlsx').onclick = saveXlsx;
 
 const SAMPLE_CARDS = [
   ['done', '5학년 국어', '제미나이', '토론 전에 AI에게 반대 의견을 먼저 물어보게 했어요', '김민정'],
